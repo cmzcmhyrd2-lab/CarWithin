@@ -9,15 +9,18 @@ import Foundation
 /// 4. 10921 上仪表下发采集配置与开流请求，10920 上仪表用 114 逐帧"拉"裸 H.264。
 final class PxcConnection: @unchecked Sendable {
     enum Variant: Equatable {
-        case standard, ns150la, ns125la, ns150gx25, yilianTravel, qj600RS, ufr150vvl, easyConnLegacy, zontes150D, cfmoto800MTX, voge250RR, nwt150Pro2025
+        case standard, ns150la, ns125la, ns150gx25, yilianTravel, qj600RS, ufr150vvl, easyConnLegacy, zontes150D, cfmoto800MTX, voge250RR, nwt150Pro2025, pandaMini
 
-        var packageName: String? { self == .ns125la || usesWakeProbe ? "com.sundirohonda.app" : nil }
+        var packageName: String? {
+            if self == .pandaMini { return "net.easyconn.carman" }
+            return self == .ns125la || usesWakeProbe ? "com.sundirohonda.app" : nil
+        }
         var reverseMediaPorts: (media: UInt16, video: UInt16) { self == .zontes150D ? (10711, 10710) : (10921, 10920) }
         var skipsEasyConnDiscovery: Bool { self == .ns150la || self == .ns150gx25 || self == .zontes150D || self == .cfmoto800MTX }
         var usesWakeProbe: Bool { self == .ns150la || self == .ns150gx25 }
-        var respondsToEveryPull: Bool { self == .ns150la || self == .ns150gx25 || self == .zontes150D || self == .voge250RR }
+        var respondsToEveryPull: Bool { self == .ns150la || self == .ns150gx25 || self == .zontes150D || self == .voge250RR || self == .pandaMini }
         /// 800MT-X 需要主动保活。赛 600RS 多轮在开流后约 7 秒断线，复用相同的保活流程。
-        var sendsControlHeartbeat: Bool { self == .cfmoto800MTX || self == .qj600RS }
+        var sendsControlHeartbeat: Bool { self == .cfmoto800MTX || self == .qj600RS || self == .pandaMini }
     }
 
     struct MediaSize: Equatable {
@@ -57,6 +60,8 @@ final class PxcConnection: @unchecked Sendable {
 
         static let configCapture: UInt16 = 16
         static let getVersion: UInt16 = 48
+        /// REQ_SCREEN_EVENT = 0x0020，车机回报触点事件，无应答。
+        static let screenEvent: UInt16 = 32
         static let mediaHeartbeat: UInt16 = 64
         static let configExtend: UInt16 = 96
         static let dataStart: UInt16 = 112
@@ -111,6 +116,9 @@ final class PxcConnection: @unchecked Sendable {
         return mediaGeneration
     }
     private var negotiated = MediaSize(width: 800, height: 384, fps: 30)
+    /// 车机回报的触点（归一化 0...1），按 slot 保存；用于把车机屏幕上的手指位置回灌给 CarPlay。
+    var onTouches: (([TouchPoint]) -> Void)?
+    private var touchPoints: [UInt16: TouchPoint] = [:]
     private var framesSent = 0
     private var lastFrameRequestAt: TimeInterval?
     private var heartbeatAcknowledged: Set<ObjectIdentifier> = []
@@ -216,7 +224,7 @@ final class PxcConnection: @unchecked Sendable {
         let requestedExtension = body.count >= 30 ? body[body.startIndex + 29] : 0
         let extensionFlag: UInt8?
         switch variant {
-        case .easyConnLegacy, .standard, .nwt150Pro2025, .qj600RS, .ns150gx25, .ufr150vvl, .cfmoto800MTX, .voge250RR: extensionFlag = requestedExtension
+        case .easyConnLegacy, .standard, .nwt150Pro2025, .qj600RS, .ns150gx25, .ufr150vvl, .cfmoto800MTX, .voge250RR, .pandaMini: extensionFlag = requestedExtension
         case .yilianTravel, .zontes150D: extensionFlag = nil
         case .ns150la: extensionFlag = nil
         case .ns125la: extensionFlag = requestedExtension == 0 ? nil : requestedExtension
@@ -228,7 +236,7 @@ final class PxcConnection: @unchecked Sendable {
             : MediaSize(width: width & ~1, height: evenHeight, fps: fps)
         let replyEncoder: UInt32
         switch variant {
-        case .easyConnLegacy, .standard, .nwt150Pro2025, .qj600RS, .ns150gx25, .ufr150vvl, .cfmoto800MTX: replyEncoder = encoder == 0 ? 2 : encoder
+        case .easyConnLegacy, .standard, .nwt150Pro2025, .qj600RS, .ns150gx25, .ufr150vvl, .cfmoto800MTX, .pandaMini: replyEncoder = encoder == 0 ? 2 : encoder
         case .ns150la, .ns125la: replyEncoder = 3
         case .zontes150D: replyEncoder = 2
         case .yilianTravel: replyEncoder = 0
@@ -771,6 +779,36 @@ final class PxcConnection: @unchecked Sendable {
 
     private func media(_ socket: TailingSocket, port: UInt16, _ request: TailingProtocol.Auxiliary) throws {
         switch request.command {
+        case Command.screenEvent:
+            // 车机回报触点：eventType(u16) | pointX(u16) | pointY(u16) | slot(u16) | keyValue(u16)，小端，无应答。
+            let body = request.payload
+            guard body.count >= 10 else {
+                log("\(dashboard) 触点事件长度不足：\(body.count)")
+                return
+            }
+            let event = body.uint16LE(0)
+            let rawX = body.uint16LE(2)
+            let rawY = body.uint16LE(4)
+            let slot = body.uint16LE(6)
+            let keyValue = body.uint16LE(8)
+            let size = condition.withLock { negotiated }
+            let point = TouchPoint(
+                id: Int(slot),
+                x: size.width > 0 ? min(max(Double(rawX) / Double(size.width), 0), 1) : 0,
+                y: size.height > 0 ? min(max(Double(rawY) / Double(size.height), 0), 1) : 0
+            )
+            var snapshot: [TouchPoint] = []
+            condition.lock()
+            switch event {
+            case 1: touchPoints.removeValue(forKey: slot)                       // UP
+            case 2, 3: touchPoints[slot] = point                                // DOWN / MOVE
+            case 4: log("\(dashboard) 触点按键 slot=\(slot) key=\(keyValue)")    // KEY，仅记录
+            default: log("\(dashboard) 未知触点事件 \(event)")
+            }
+            snapshot = touchPoints.values.sorted { $0.id < $1.id }
+            condition.unlock()
+            log("\(dashboard) 触点 event=\(event) slot=\(slot) (\(rawX),\(rawY)) 活动=\(snapshot.count)")
+            onTouches?(snapshot)
         case Command.configCapture:
             let body = request.payload
             log("\(dashboard) 媒体配置 command=16，长度=\(body.count)，原始字节=\(body.prefix(64).map { String(format: "%02x", $0) }.joined())")
@@ -1068,8 +1106,11 @@ final class PxcConnection: @unchecked Sendable {
         let timers = Array(heartbeatTimers.values)
         heartbeatTimers.removeAll()
         heartbeatAcknowledged.removeAll()
+        let touchesWereHeld = !touchPoints.isEmpty
+        touchPoints.removeAll()
         condition.broadcast()
         condition.unlock()
+        if touchesWereHeld { onTouches?([]) }
         timers.forEach { $0.cancel() }
         sockets.forEach { $0.close() }
     }

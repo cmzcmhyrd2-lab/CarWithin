@@ -237,6 +237,7 @@ final class NativeReceiver {
                     versionCode: Int(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "0") ?? 0,
                     model: "iPhone", systemVersion: ProcessInfo.processInfo.operatingSystemVersionString,
                     width: configuration.width, height: configuration.height, rotation: 1)
+                output.onTouches = { [weak self] in self?.touches(source: "pxc", $0) }
                 output.start(localAddress: configuration.address, targetAddress: target, phone: phone, profile: profile,
                              onState: { [weak self] in self?.onCfmotoState?($0) },
                              onLog: { [weak self] in self?.log($0) },
@@ -297,6 +298,7 @@ final class NativeReceiver {
                     } else {
                         onNegotiatedCanvas = nil
                     }
+                    self.motorcyclePXC.onTouches = { [weak self] in self?.touches(source: "pxc", $0) }
                     self.motorcyclePXC.start(localAddress: configuration.address, targetAddress: address, phone: phone,
                         profile: profile.pxcProfile, onState: state, onLog: log, requestKeyframe: keyframe,
                         onGiveUp: onGiveUp, onReconnected: onReconnected, onNegotiatedCanvas: onNegotiatedCanvas)

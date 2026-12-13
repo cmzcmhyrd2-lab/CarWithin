@@ -50,6 +50,8 @@ struct CfmotoProfile: Equatable {
 final class CfmotoOutput {
     private let queue: DispatchQueue
     private var session: Session?
+    /// 仪表侧触点（归一化 0...1），由 PxcConnection 解析后透传。
+    var onTouches: (([TouchPoint]) -> Void)?
 
     init(name: String = "cfmoto") {
         queue = DispatchQueue(label: "CarWithin.\(name)", qos: .userInitiated)
@@ -66,7 +68,8 @@ final class CfmotoOutput {
         let next = Session(queue: queue, localAddress: localAddress, targetAddress: targetAddress,
                            phone: phone, profile: profile, testPattern: testPattern,
                            onState: onState, onLog: onLog, requestKeyframe: requestKeyframe, onGiveUp: onGiveUp,
-                           onReconnected: onReconnected, onNegotiatedCanvas: onNegotiatedCanvas)
+                           onReconnected: onReconnected, onNegotiatedCanvas: onNegotiatedCanvas,
+                           onTouches: { [weak self] points in self?.onTouches?(points) })
         session = next
         next.start()
     }
@@ -92,6 +95,7 @@ final class CfmotoOutput {
         let onGiveUp: (() -> Void)?
         let onReconnected: ((String) -> Void)?
         let onNegotiatedCanvas: ((PxcConnection.MediaSize) -> Void)?
+        let onTouches: (([TouchPoint]) -> Void)?
         private let lock = NSLock()
         private var cancelled = false
         private var acceptingFrames = true
@@ -133,7 +137,8 @@ final class CfmotoOutput {
         init(queue: DispatchQueue, localAddress: String, targetAddress: String, phone: TailingPhoneInfo,
              profile: CfmotoProfile, testPattern: Bool, onState: @escaping (String) -> Void, onLog: @escaping (String) -> Void,
              requestKeyframe: @escaping () -> Void, onGiveUp: (() -> Void)?,
-             onReconnected: ((String) -> Void)?, onNegotiatedCanvas: ((PxcConnection.MediaSize) -> Void)?) {
+             onReconnected: ((String) -> Void)?, onNegotiatedCanvas: ((PxcConnection.MediaSize) -> Void)?,
+             onTouches: (([TouchPoint]) -> Void)? = nil) {
             self.queue = queue
             self.localAddress = localAddress
             self.targetAddress = targetAddress
@@ -150,6 +155,7 @@ final class CfmotoOutput {
             self.onGiveUp = onGiveUp
             self.onReconnected = onReconnected
             self.onNegotiatedCanvas = onNegotiatedCanvas
+            self.onTouches = onTouches
         }
 
         func start() {
@@ -211,6 +217,7 @@ final class CfmotoOutput {
                                              packageOverride: profile.packageOverride,
                                              usesAdvancedEasyConnProfile: profile.usesAdvancedEasyConnProfile, log: onLog)
                     guard installConnection(conn) else { break }
+                    conn.onTouches = onTouches
                     do {
                         try conn.start()
                         guard active else { break }

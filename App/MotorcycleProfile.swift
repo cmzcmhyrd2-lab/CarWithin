@@ -12,6 +12,7 @@ enum MotorcycleProfile: String, CaseIterable {
     case benelli552X2024, benelli552X2024Test2, benelli552X2025, benelli552X2026
     case zontes150D
     case cfmoto450MT, cfmoto450NK, cfmoto675NK, cfmoto800NKAdvanced
+    case pandaMini
 
     enum Transport { case easyConn, yunmo, thinkerRide, shouqu, erya, kove24, kove450RRH264, kove800XEY }
     var transport: Transport {
@@ -47,7 +48,8 @@ enum MotorcycleProfile: String, CaseIterable {
             .cfmoto500SR: "春风 500SR", .vogeSR150C: "无极 SR150C",
             .kove800XHard: "凯越 800X 硬汉", .kove800XEasyConn: "凯越 800X（23 款旅行版）", .kove800XTravel24: "凯越 800X（24 款旅行版）",
             .kove450R: "凯越 450R（曼岛一代）", .kove450RR: "凯越 450RR（曼岛二代）",
-            .kove450RRHighPerf: "凯越 450RR 高性能版", .kove450RRManIsland2: "凯越 450RR 曼岛Ⅱ", .ufr150vvl: "豪爵 UFR150 VVL"]
+            .kove450RRHighPerf: "凯越 450RR 高性能版", .kove450RRManIsland2: "凯越 450RR 曼岛Ⅱ", .ufr150vvl: "豪爵 UFR150 VVL",
+            .pandaMini: "吉利熊猫 mini (2023)"]
         return CWL(names[self]!)
     }
     var isExperimental: Bool {
@@ -99,6 +101,7 @@ enum MotorcycleProfile: String, CaseIterable {
     }
 
     var width: Int {
+        if self == .pandaMini { return 800 }
         if let canvas = motoplayInitialCanvas { return canvas.width }
         if self == .zontes150D { return 800 }
         if [.benelli552X2024, .benelli552X2024Test2, .benelli552X2025, .benelli552X2026].contains(self) { return 800 }
@@ -112,6 +115,7 @@ enum MotorcycleProfile: String, CaseIterable {
         case .kove450Rally: return 1280; case .kove800X: return 600; case .ns150la: return 896; case .ns150gx25: return 1600; default: return 1280 }
     }
     var height: Int {
+        if self == .pandaMini { return 480 }
         if let canvas = motoplayInitialCanvas { return canvas.height }
         if self == .zontes150D { return 384 }
         if [.benelli552X2024, .benelli552X2024Test2, .benelli552X2025, .benelli552X2026].contains(self) { return 480 }
@@ -138,6 +142,7 @@ enum MotorcycleProfile: String, CaseIterable {
     }
     /// 本田车机固定把自己放在 P2P 网关位。
     var defaultAddress: String {
+        if self == .pandaMini { return "192.168.0.1" }
         if [.benelli552X2024Test2, .benelli552X2025, .benelli552X2026].contains(self) { return "192.168.0.1" }
         if self == .zontes150D || self == .sundiroNS125LA || self == .kove450RRManIsland2 || self == .kove800XHard { return "192.168.13.1" }
         if self == .zongshenRT150E { return "" }
@@ -224,6 +229,10 @@ enum MotorcycleProfile: String, CaseIterable {
         return profile.pxcVariant == .easyConnLegacy ? nil : profile
     }
     var pxcProfile: CfmotoProfile {
+        if self == .pandaMini {
+            return .init(width: 800, height: 480, fps: 30, bitrate: 4_000_000,
+                         label: title, discoversEasyConn: true, pxcVariant: .pandaMini)
+        }
         if motoplayInitialCanvas != nil {
             return .init(width: width, height: height, fps: 30, bitrate: 6_000_000,
                          label: title, discoversEasyConn: true, pxcVariant: .easyConnLegacy,
