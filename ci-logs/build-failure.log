@@ -1,0 +1,904 @@
+run_id: 49064186741
+sha: 22e13aed3eb9003a1bbb1607857c7c0ee7347a33
+ref: panda-mini
+--- tail build.log ---
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/_Builtin_float-BV8AA134II2F64AT0JGV8DK7X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/ptrcheck-3Y45QPYVJEA9DG4HPCLHY3BY8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/ActivityKit-8AJD6926KP9299NSMGF9MVL5N.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/_Builtin_stdbool-15E834DQZLB44GL9SANRTT1VM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/_DarwinFoundation1-22M0FE82K4BIMFMAYJMXAW6JF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/_DarwinFoundation2-1GFYWQSVW3O2FBC77S8Q59NYE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/_Builtin_limits-5J1UPB4KZA79XEWI6PRUD90RQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/ExtensionFoundation-8HXZ0XA1GQHPQU9S8SN8IDSCA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/sys_types-8Q2X9PGS8HB0MWZRR959HUFUO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/_Builtin_stdint-6W9VH0BE65Q5G1XTDKHCPWWGT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/_Builtin_tgmath-E92W0Q8Y8V3R63SO1EVCYYQ1Z.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/_DarwinFoundation3-6Q94ZHPZSZRU39H0IZQIP0LDR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/_Builtin_intrinsics-3CF1IPS7OMRYZC02UCB23R00E.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/_Builtin_stdatomic-6S6G9S85XWSBBFR8V7HSBW2RV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/_Builtin_inttypes-9QLUZRNY0JW9WHIJNCC5S04UA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/CommonCrypto-5YWLZ3BF13LL21VARZD6LM7LG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/Darwin-18S7TGFOWAJOR7H6VDEQANZM1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/simd-8U6M18JLHENB5VBXJJ1PHPMK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/MachO-1LXDBCPEF5ZURK1BIJRVAHJ6G.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/ObjectiveC-75LPIYQBVN3KVI6CKGVDYMRAO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/Spatial-EC6LFJZCBBNM6XYFA3VR6JJG7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/os_object-CX8J5BH8QGM94SGYY4HIMM1ER.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/os_workgroup-UPG4U4G83KP1IO04QAR8QHZ1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/Dispatch-ATPIYV3Y0LLTPYVZLM6AA5H2Z.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/CoreFoundation-A2WHY8WC99PHZ7A3YZ0UN7OU0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/dnssd-7IPIOPVOP61DD319O6KA712DC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/XPC-5YN347V5LKJJCIELW91VU41HN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/CFNetwork-8L6X7UK3LJGK5YB78J7WELO9C.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/Security-5PCLPMB6FL6YV4D7BTYZFUKF4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/os-CMJQEM19TG7HFLVI333S1IKMG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/CoreGraphics-5KGAO5CTX60ITPN160KSP5E1W.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/Foundation-3OF3THODV5FAIK03D17X0LBYX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/CoreAudioTypes-6HSI6AMCO20TROPAOJF67W4LZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/ImageIO-8YXG6OGTSIDDLTMIPH4IL2EAO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/CoreText-9VAE883COBW8ORWINW473K1CA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/CoreAudio-93507FI73W9SRR95GLEC9KFXG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/Network-4PMSJ1YT896H1W9Z16I627E8K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/Symbols-10RC0KQU9PPUM8RMXKSB0AYDF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/CoreBluetooth-58CIC65PNVQMMDZUHLEAAU1L3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/RelevanceKit-3XZAB6D01O56TJHE09RMN2VEJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/FileProvider-53Z151V1LSQBHCAMZVYUQ3A5Y.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/AppIntents-HH84XY45TRM0HXYMJ7SH839H.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/Accessibility-4XSMYVZJD0Q2AFV8LIHACT34I.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/AVRouting-A9S9PD9H0E2KIVT739D9WY2BC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/UIUtilities-3QVEJIDQT40DO0WM0XFGT72LU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/NetworkExtension-4PVFJN21BHTP636BAQ00E4DPF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/CoreMIDI-4C5JLGPYLQKXJVCQ9K0N343TA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/IOSurface-BG5XFCTF3SIS4WZNTXNYQ026B.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/UniformTypeIdentifiers-F3DIRVW5SIBD6Z3QIR1MTLNY9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/AudioToolbox-713D0JC2H42F4GWX8VL3JGAGA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/MediaAccessibility-9IKKZTWYM0QYWWFEYMBFDLG3G.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/CoreSpotlight-EN7IPZY3NVOHS91WJWYLHV3PA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/OpenGLES-B8A15PAJSN21YVC2M2FBMGEDW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/Metal-B370FPRJG226WSYJSI8JGKIL6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/UserNotifications-LMPQ3Z5GK1NJYEU9IUNLMKC3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/LocalAuthentication-381BSDMACQB3C72A1SAQX0UBX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/OSLog-2KJ5VMEV98PQ35KWYT58I7168.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/CoreTransferable-99F9WDJXI87959G5N88VRZXNZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/CoreVideo-14N3OXJOWQZ9OT8AD8PSN18PT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/DataDetection-4TU85JYL94W4WXDQNPDO6MH75.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/CoreData-5FC92VRLXNHVM4YEDY5RQ5IB6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/_LocationEssentials-6E0U9BGIFPM5KBLPSHPZXSKZD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/CoreMedia-A8PNGAHW9U2S82FIXTL6JTBIC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/CoreLocation-CMYJ33GNRXDA9Q0M10NF3CM7Q.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/Accelerate-9FTAHARHFHSE0Y59G66OEXD9N.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/VideoToolbox-BN73WZS8ODJVPA5R6SZSR2YDT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/CoreML-CDZ7892WV7E6QZG7LQTRWK7T2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/CoreImage-910LRT0XVWV7DEG6CPB395DG2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/Vision-5XCOQ1FYPH1TQF072JJ02EYQC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/MediaToolbox-6VMJ2FNE3VQ8EUWG4V231KQPV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/AVFAudio-520N4XXQF3JDMKKF5MFRC4S2Y.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/QuartzCore-64FAOWE53QE6K9US1XD6BPGSE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/UIKit-2LD60OPOLT4X2BKQJDU8MBVRR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/SwiftUICore-DZRRTB6LQ2CEEF70K53O2RM3V.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/AVFoundation-7JIRVDXDKNWX0J70D7SORC592.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/Photos-7WUEVTBR7KFJU6PNGXM8N81FK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/VisionKit-AICECGOOG0RDS8FK2UH4V0AAN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/MediaPlayer-5TJ8379O9CFYP1MZUHUQFTLO1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/SwiftUI-78L295O81ZKF1KLWNU6YOD5LF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/AVKit-5GGNMNIQ6NP371QTXBIS1B5H0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/PhotosUI-A6ZGJVPV5N0TTDN1PGX2KW03V.pcm
+
+SwiftGeneratePch normal arm64 Compiling\ bridging\ header (in target 'TDSCarKit' from project 'TDSCarKit')
+
+SwiftDriverJobDiscovery normal arm64 Compiling bridging header (in target 'TDSCarKit' from project 'TDSCarKit')
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ TDSCarKit (in target 'TDSCarKit' from project 'TDSCarKit')
+EmitSwiftModule normal arm64 (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 Compiling\ BMSJBDJK.swift,\ BMSLanbao.swift,\ BMSLuXing.swift,\ BMSReadOnlyProtocol.swift,\ BMSXiaohaAdvertisement.swift,\ BMSYanYang.swift,\ Binary.swift,\ DiagnosticLogStore.swift,\ DiscoveryEvidence.swift,\ IAP2.swift,\ Localization.swift,\ MFiSAP.swift,\ NinebotVehicleSelection.swift,\ OPACK.swift,\ PairSetup.swift,\ Pairing.swift,\ RTSP.swift,\ ScreenStream.swift,\ V2Crypto.swift,\ VehicleAuthenticationAttempts.swift,\ VehicleBLEFrame.swift,\ VehicleNavigationPolicy.swift,\ Addition.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/BMSJBDJK.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/BMSLanbao.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/BMSLuXing.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/BMSReadOnlyProtocol.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/BMSXiaohaAdvertisement.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/BMSYanYang.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Binary.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/DiagnosticLogStore.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/DiscoveryEvidence.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/IAP2.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Localization.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/MFiSAP.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/NinebotVehicleSelection.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/OPACK.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/PairSetup.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Pairing.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/RTSP.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/ScreenStream.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/V2Crypto.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/VehicleAuthenticationAttempts.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/VehicleBLEFrame.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/VehicleNavigationPolicy.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Vendor/BigInt/Addition.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/BMSJBDJK.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/BMSLanbao.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/BMSLuXing.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/BMSReadOnlyProtocol.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/BMSXiaohaAdvertisement.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/BMSYanYang.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Binary.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/DiagnosticLogStore.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/DiscoveryEvidence.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/IAP2.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Localization.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/MFiSAP.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/NinebotVehicleSelection.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/OPACK.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/PairSetup.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Pairing.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/RTSP.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/ScreenStream.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/V2Crypto.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/VehicleAuthenticationAttempts.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/VehicleBLEFrame.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/VehicleNavigationPolicy.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Vendor/BigInt/Addition.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 Compiling\ CarPlayMediaSession.swift,\ CarPlayPictureInPicture.swift,\ CarScreenStore.swift,\ CfmotoOutput.swift,\ DebugLogViewerController.swift,\ DeclaredJPEGOutput.swift,\ DeclaredJPEGProtocol.swift,\ DisplayViewArea.swift,\ EasyConnDiscovery.swift,\ EasyConnHuidSigner.swift,\ EasyConnLegacyBridge.swift,\ EryaConnection.swift,\ EryaProtocol.swift,\ EylinkOutput.swift,\ FragmentedMP4.swift,\ H264Surface.swift,\ HTTPSConfiguration.swift,\ HandlebarBluetoothControl.swift,\ InstrumentVideoCanvas.swift,\ Kove24Connection.swift,\ Kove24Output.swift,\ Kove24Protocol.swift,\ Kove450RRConnection.swift,\ Kove450RRProtocol.swift /Users/runner/work/CarWithin/CarWithin/App/CarPlayMediaSession.swift /Users/runner/work/CarWithin/CarWithin/App/CarPlayPictureInPicture.swift /Users/runner/work/CarWithin/CarWithin/App/CarScreenStore.swift /Users/runner/work/CarWithin/CarWithin/App/CfmotoOutput.swift /Users/runner/work/CarWithin/CarWithin/App/DebugLogViewerController.swift /Users/runner/work/CarWithin/CarWithin/App/DeclaredJPEGOutput.swift /Users/runner/work/CarWithin/CarWithin/App/DeclaredJPEGProtocol.swift /Users/runner/work/CarWithin/CarWithin/App/DisplayViewArea.swift /Users/runner/work/CarWithin/CarWithin/App/EasyConnDiscovery.swift /Users/runner/work/CarWithin/CarWithin/App/EasyConnHuidSigner.swift /Users/runner/work/CarWithin/CarWithin/App/EasyConnLegacyBridge.swift /Users/runner/work/CarWithin/CarWithin/App/EryaConnection.swift /Users/runner/work/CarWithin/CarWithin/App/EryaProtocol.swift /Users/runner/work/CarWithin/CarWithin/App/EylinkOutput.swift /Users/runner/work/CarWithin/CarWithin/App/FragmentedMP4.swift /Users/runner/work/CarWithin/CarWithin/App/H264Surface.swift /Users/runner/work/CarWithin/CarWithin/App/HTTPSConfiguration.swift /Users/runner/work/CarWithin/CarWithin/App/HandlebarBluetoothControl.swift /Users/runner/work/CarWithin/CarWithin/App/InstrumentVideoCanvas.swift /Users/runner/work/CarWithin/CarWithin/App/Kove24Connection.swift /Users/runner/work/CarWithin/CarWithin/App/Kove24Output.swift /Users/runner/work/CarWithin/CarWithin/App/Kove24Protocol.swift /Users/runner/work/CarWithin/CarWithin/App/Kove450RRConnection.swift /Users/runner/work/CarWithin/CarWithin/App/Kove450RRProtocol.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/CarPlayMediaSession.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/CarPlayPictureInPicture.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/CarScreenStore.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/CfmotoOutput.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/DebugLogViewerController.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/DeclaredJPEGOutput.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/DeclaredJPEGProtocol.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/DisplayViewArea.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/EasyConnDiscovery.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/EasyConnHuidSigner.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/EasyConnLegacyBridge.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/EryaConnection.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/EryaProtocol.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/EylinkOutput.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/FragmentedMP4.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/H264Surface.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/HTTPSConfiguration.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/HandlebarBluetoothControl.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+/Users/runner/work/CarWithin/CarWithin/App/HandlebarBluetoothControl.swift:122:18: warning: 'showsRouteButton' was deprecated in iOS 13.0: Use AVRoutePickerView instead.
+            view.showsRouteButton = false
+                 ^
+/Users/runner/work/CarWithin/CarWithin/App/HandlebarBluetoothControl.swift:144:19: warning: call to main actor-isolated instance method 'pollSiriVolume()' in a synchronous nonisolated context
+            self?.pollSiriVolume()
+                  ^
+/Users/runner/work/CarWithin/CarWithin/App/HandlebarBluetoothControl.swift:150:18: note: calls to instance method 'pollSiriVolume()' from outside of its actor context are implicitly asynchronous
+    private func pollSiriVolume() {
+                 ^
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/InstrumentVideoCanvas.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/Kove24Connection.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/Kove24Output.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/Kove24Protocol.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/Kove450RRConnection.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/Kove450RRProtocol.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 Compiling\ SettingsUI.swift,\ ShouquConnection.swift,\ ShouquProtocol.swift,\ SupportViews.swift,\ SupporterDirectory.swift,\ TailingConnection.swift,\ TailingDiscovery.swift,\ TailingDisplayProfile.swift,\ TailingH264Decoder.swift,\ TailingIdentity.swift,\ TailingNS150LAIdentity.swift,\ TailingOutput.swift,\ TailingProtocol.swift,\ TailingSevenOutput.swift,\ TailingSocket.swift,\ ThinkerRideBLE.swift,\ ThinkerRideConnection.swift,\ ThinkerRideProtocol.swift,\ VehiclePreset.swift,\ VehiclePresetDownload.swift,\ VideoOutputServer.swift,\ WiFiPresetStore.swift,\ YunmoConnection.swift /Users/runner/work/CarWithin/CarWithin/App/SettingsUI.swift /Users/runner/work/CarWithin/CarWithin/App/ShouquConnection.swift /Users/runner/work/CarWithin/CarWithin/App/ShouquProtocol.swift /Users/runner/work/CarWithin/CarWithin/App/SupportViews.swift /Users/runner/work/CarWithin/CarWithin/App/SupporterDirectory.swift /Users/runner/work/CarWithin/CarWithin/App/TailingConnection.swift /Users/runner/work/CarWithin/CarWithin/App/TailingDiscovery.swift /Users/runner/work/CarWithin/CarWithin/App/TailingDisplayProfile.swift /Users/runner/work/CarWithin/CarWithin/App/TailingH264Decoder.swift /Users/runner/work/CarWithin/CarWithin/App/TailingIdentity.swift /Users/runner/work/CarWithin/CarWithin/App/TailingNS150LAIdentity.swift /Users/runner/work/CarWithin/CarWithin/App/TailingOutput.swift /Users/runner/work/CarWithin/CarWithin/App/TailingProtocol.swift /Users/runner/work/CarWithin/CarWithin/App/TailingSevenOutput.swift /Users/runner/work/CarWithin/CarWithin/App/TailingSocket.swift /Users/runner/work/CarWithin/CarWithin/App/ThinkerRideBLE.swift /Users/runner/work/CarWithin/CarWithin/App/ThinkerRideConnection.swift /Users/runner/work/CarWithin/CarWithin/App/ThinkerRideProtocol.swift /Users/runner/work/CarWithin/CarWithin/App/VehiclePreset.swift /Users/runner/work/CarWithin/CarWithin/App/VehiclePresetDownload.swift /Users/runner/work/CarWithin/CarWithin/App/VideoOutputServer.swift /Users/runner/work/CarWithin/CarWithin/App/WiFiPresetStore.swift /Users/runner/work/CarWithin/CarWithin/App/YunmoConnection.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/SettingsUI.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/ShouquConnection.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/ShouquProtocol.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/SupportViews.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/SupporterDirectory.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/TailingConnection.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/TailingDiscovery.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/TailingDisplayProfile.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/TailingH264Decoder.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/TailingIdentity.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/TailingNS150LAIdentity.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/TailingOutput.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/TailingProtocol.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/TailingSevenOutput.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/TailingSocket.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/ThinkerRideBLE.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/ThinkerRideConnection.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/ThinkerRideProtocol.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/VehiclePreset.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/VehiclePresetDownload.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/VideoOutputServer.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/WiFiPresetStore.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/YunmoConnection.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for TDSCarKit (in target 'TDSCarKit' from project 'TDSCarKit')
+
+SwiftDriver\ Compilation\ Requirements TDSCarKit normal arm64 com.apple.xcode.tools.swift.compiler (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name TDSCarKit -O @/Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/TDSCarKit.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios16.0 -g -module-cache-path /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/CarWithin/CarWithin/build/source/Build/Products/Release-iphoneos -F /Users/runner/work/CarWithin/CarWithin/build/source/Build/Products/Release-iphoneos/PackageFrameworks -F /Users/runner/work/CarWithin/CarWithin/build/source/Build/Products/Release-iphoneos -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/CarWithin/CarWithin/build/source/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/TDSCarKit-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/TDSCarKit.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/TDSCarKit_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/TDSCarKit-generated-files.hmap -Xcc -I/Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/TDSCarKit-own-target-headers.hmap -Xcc -I/Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/TDSCarKit-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit-a820119691a99b97ca6e3178b25dbb34-VFS-iphoneos/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/TDSCarKit-project-headers.hmap -Xcc -I/Users/runner/work/CarWithin/CarWithin/build/source/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/CarWithin/CarWithin/Sources/CTDSCarKitCrypto/include -Xcc -I/Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/TDSCarKit-Swift.h -import-objc-header /Users/runner/work/CarWithin/CarWithin/App/TDSCarKit-Bridging-Header.h -working-directory /Users/runner/work/CarWithin/CarWithin -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling BMSJBDJK.swift, BMSLanbao.swift, BMSLuXing.swift, BMSReadOnlyProtocol.swift, BMSXiaohaAdvertisement.swift, BMSYanYang.swift, Binary.swift, DiagnosticLogStore.swift, DiscoveryEvidence.swift, IAP2.swift, Localization.swift, MFiSAP.swift, NinebotVehicleSelection.swift, OPACK.swift, PairSetup.swift, Pairing.swift, RTSP.swift, ScreenStream.swift, V2Crypto.swift, VehicleAuthenticationAttempts.swift, VehicleBLEFrame.swift, VehicleNavigationPolicy.swift, Addition.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+
+SwiftCompile normal arm64 Compiling\ BigInt.swift,\ BigUInt.swift,\ Bitwise\ Ops.swift,\ Codable.swift,\ Comparable.swift,\ Data\ Conversion.swift,\ Division.swift,\ Exponentiation.swift,\ Floating\ Point\ Conversion.swift,\ GCD.swift,\ Hashable.swift,\ Integer\ Conversion.swift,\ Multiplication.swift,\ Prime\ Test.swift,\ Random.swift,\ Shifts.swift,\ Square\ Root.swift,\ Strideable.swift,\ String\ Conversion.swift,\ Subtraction.swift,\ Words\ and\ Bits.swift,\ VideoCodec.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Vendor/BigInt/BigInt.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Vendor/BigInt/BigUInt.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Vendor/BigInt/Bitwise\ Ops.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Vendor/BigInt/Codable.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Vendor/BigInt/Comparable.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Vendor/BigInt/Data\ Conversion.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Vendor/BigInt/Division.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Vendor/BigInt/Exponentiation.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Vendor/BigInt/Floating\ Point\ Conversion.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Vendor/BigInt/GCD.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Vendor/BigInt/Hashable.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Vendor/BigInt/Integer\ Conversion.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Vendor/BigInt/Multiplication.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Vendor/BigInt/Prime\ Test.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Vendor/BigInt/Random.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Vendor/BigInt/Shifts.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Vendor/BigInt/Square\ Root.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Vendor/BigInt/Strideable.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Vendor/BigInt/String\ Conversion.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Vendor/BigInt/Subtraction.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Vendor/BigInt/Words\ and\ Bits.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/VideoCodec.swift /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Vendor/BigInt/BigInt.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Vendor/BigInt/BigUInt.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Vendor/BigInt/Bitwise\ Ops.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Vendor/BigInt/Codable.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Vendor/BigInt/Comparable.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Vendor/BigInt/Data\ Conversion.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Vendor/BigInt/Division.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Vendor/BigInt/Exponentiation.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Vendor/BigInt/Floating\ Point\ Conversion.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Vendor/BigInt/GCD.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Vendor/BigInt/Hashable.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Vendor/BigInt/Integer\ Conversion.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Vendor/BigInt/Multiplication.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Vendor/BigInt/Prime\ Test.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Vendor/BigInt/Random.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Vendor/BigInt/Shifts.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Vendor/BigInt/Square\ Root.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Vendor/BigInt/Strideable.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Vendor/BigInt/String\ Conversion.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Vendor/BigInt/Subtraction.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Vendor/BigInt/Words\ and\ Bits.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/VideoCodec.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftMergeGeneratedHeaders /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/DerivedSources/TDSCarKit-Swift.h /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/TDSCarKit-Swift.h (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/TDSCarKit-Swift.h -o /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/DerivedSources/TDSCarKit-Swift.h
+
+SwiftDriverJobDiscovery normal arm64 Compiling BigInt.swift, BigUInt.swift, Bitwise Ops.swift, Codable.swift, Comparable.swift, Data Conversion.swift, Division.swift, Exponentiation.swift, Floating Point Conversion.swift, GCD.swift, Hashable.swift, Integer Conversion.swift, Multiplication.swift, Prime Test.swift, Random.swift, Shifts.swift, Square Root.swift, Strideable.swift, String Conversion.swift, Subtraction.swift, Words and Bits.swift, VideoCodec.swift, GeneratedAssetSymbols.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+
+Copy /Users/runner/work/CarWithin/CarWithin/build/source/Build/Products/Release-iphoneos/TDSCarKit.swiftmodule/arm64-apple-ios.swiftmodule /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/TDSCarKit.swiftmodule (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/TDSCarKit.swiftmodule /Users/runner/work/CarWithin/CarWithin/build/source/Build/Products/Release-iphoneos/TDSCarKit.swiftmodule/arm64-apple-ios.swiftmodule
+
+Copy /Users/runner/work/CarWithin/CarWithin/build/source/Build/Products/Release-iphoneos/TDSCarKit.swiftmodule/arm64-apple-ios.swiftdoc /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/TDSCarKit.swiftdoc (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/TDSCarKit.swiftdoc /Users/runner/work/CarWithin/CarWithin/build/source/Build/Products/Release-iphoneos/TDSCarKit.swiftmodule/arm64-apple-ios.swiftdoc
+
+Copy /Users/runner/work/CarWithin/CarWithin/build/source/Build/Products/Release-iphoneos/TDSCarKit.swiftmodule/arm64-apple-ios.abi.json /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/TDSCarKit.abi.json (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/TDSCarKit.abi.json /Users/runner/work/CarWithin/CarWithin/build/source/Build/Products/Release-iphoneos/TDSCarKit.swiftmodule/arm64-apple-ios.abi.json
+
+Copy /Users/runner/work/CarWithin/CarWithin/build/source/Build/Products/Release-iphoneos/TDSCarKit.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/TDSCarKit.swiftsourceinfo (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/TDSCarKit.swiftsourceinfo /Users/runner/work/CarWithin/CarWithin/build/source/Build/Products/Release-iphoneos/TDSCarKit.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo
+
+SwiftCompile normal arm64 Compiling\ YunmoProtocol.swift,\ Zeeho62Legacy.swift,\ Zeeho62MediaSize.swift,\ ZeehoInput.swift,\ ZeehoOutput.swift,\ ZxMotoH264Decoder.swift,\ ZxMotoOutput.swift,\ ZxMotoSocket.swift,\ ZxMotoSocketError.swift,\ ANTBMSCardConfiguration.swift,\ ANTBMSProtocol.swift,\ ANTBMSRideRecords.swift,\ ANTBMSSessionStatistics.swift,\ AccessoryIdentity.swift,\ AccessoryMessages.swift,\ Advertisement.swift,\ AnnexB.swift,\ AudioStream.swift,\ BLEFrame.swift,\ BMSDL.swift,\ BMSExperience.swift,\ BMSFamily.swift,\ BMSFieldCapabilities.swift /Users/runner/work/CarWithin/CarWithin/App/YunmoProtocol.swift /Users/runner/work/CarWithin/CarWithin/App/Zeeho62Legacy.swift /Users/runner/work/CarWithin/CarWithin/App/Zeeho62MediaSize.swift /Users/runner/work/CarWithin/CarWithin/App/ZeehoInput.swift /Users/runner/work/CarWithin/CarWithin/App/ZeehoOutput.swift /Users/runner/work/CarWithin/CarWithin/App/ZxMotoH264Decoder.swift /Users/runner/work/CarWithin/CarWithin/App/ZxMotoOutput.swift /Users/runner/work/CarWithin/CarWithin/App/ZxMotoSocket.swift /Users/runner/work/CarWithin/CarWithin/App/ZxMotoSocketError.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/ANTBMSCardConfiguration.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/ANTBMSProtocol.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/ANTBMSRideRecords.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/ANTBMSSessionStatistics.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/AccessoryIdentity.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/AccessoryMessages.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Advertisement.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/AnnexB.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/AudioStream.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/BLEFrame.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/BMSDL.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/BMSExperience.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/BMSFamily.swift /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/BMSFieldCapabilities.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/YunmoProtocol.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/Zeeho62Legacy.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/Zeeho62MediaSize.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/ZeehoInput.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/ZeehoOutput.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/ZxMotoH264Decoder.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/ZxMotoOutput.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/ZxMotoSocket.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/ZxMotoSocketError.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/ANTBMSCardConfiguration.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/ANTBMSProtocol.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/ANTBMSRideRecords.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/ANTBMSSessionStatistics.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/AccessoryIdentity.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/AccessoryMessages.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/Advertisement.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/AnnexB.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/AudioStream.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/BLEFrame.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/BMSDL.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/BMSExperience.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/BMSFamily.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/Sources/TDSCarKitCore/BMSFieldCapabilities.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+LinkAssetCatalog /Users/runner/work/CarWithin/CarWithin/App/Assets.xcassets (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    builtin-linkAssetCatalog --thinned /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/CarWithin/CarWithin/build/source/Build/Products/Release-iphoneos/TDSCarKit.app --plist-output /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/CarWithin/CarWithin/build/source/Build/Products/Release-iphoneos/TDSCarKit.app/AppIcon60x60@2x.png (in target 'TDSCarKit' from project 'TDSCarKit')
+note: Emplaced /Users/runner/work/CarWithin/CarWithin/build/source/Build/Products/Release-iphoneos/TDSCarKit.app/Assets.car (in target 'TDSCarKit' from project 'TDSCarKit')
+note: Emplaced /Users/runner/work/CarWithin/CarWithin/build/source/Build/Products/Release-iphoneos/TDSCarKit.app/AppIcon76x76@2x~ipad.png (in target 'TDSCarKit' from project 'TDSCarKit')
+
+SwiftDriverJobDiscovery normal arm64 Compiling SettingsUI.swift, ShouquConnection.swift, ShouquProtocol.swift, SupportViews.swift, SupporterDirectory.swift, TailingConnection.swift, TailingDiscovery.swift, TailingDisplayProfile.swift, TailingH264Decoder.swift, TailingIdentity.swift, TailingNS150LAIdentity.swift, TailingOutput.swift, TailingProtocol.swift, TailingSevenOutput.swift, TailingSocket.swift, ThinkerRideBLE.swift, ThinkerRideConnection.swift, ThinkerRideProtocol.swift, VehiclePreset.swift, VehiclePresetDownload.swift, VideoOutputServer.swift, WiFiPresetStore.swift, YunmoConnection.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+
+SwiftCompile normal arm64 Compiling\ ANTBMSClient.swift,\ ANTBMSController.swift,\ AccessoryIdentityStore.swift,\ AirPlayCredentials.swift,\ AppDelegate.swift,\ AppReleaseService.swift,\ AppReleaseViews.swift,\ BLEBootstrap.swift,\ BMSAccessStore.swift,\ BMSCardOrderViewController.swift,\ BMSCardPreviewView.swift,\ BMSCardRenderer.swift,\ BMSLiveSummaryView.swift,\ BMSOverlay.swift,\ BMSVoltageTrendView.swift,\ BackgroundKeepAlive.swift,\ BrowserReceiverPage.swift,\ CarLifeOutput.swift,\ CarLinkDirect.swift,\ CarLinkRelay.swift,\ CarPlayAudio.swift,\ CarPlayControlBrowser.swift,\ CarPlayControls.swift,\ CarPlayInfo.swift /Users/runner/work/CarWithin/CarWithin/App/ANTBMSClient.swift /Users/runner/work/CarWithin/CarWithin/App/ANTBMSController.swift /Users/runner/work/CarWithin/CarWithin/App/AccessoryIdentityStore.swift /Users/runner/work/CarWithin/CarWithin/App/AirPlayCredentials.swift /Users/runner/work/CarWithin/CarWithin/App/AppDelegate.swift /Users/runner/work/CarWithin/CarWithin/App/AppReleaseService.swift /Users/runner/work/CarWithin/CarWithin/App/AppReleaseViews.swift /Users/runner/work/CarWithin/CarWithin/App/BLEBootstrap.swift /Users/runner/work/CarWithin/CarWithin/App/BMSAccessStore.swift /Users/runner/work/CarWithin/CarWithin/App/BMSCardOrderViewController.swift /Users/runner/work/CarWithin/CarWithin/App/BMSCardPreviewView.swift /Users/runner/work/CarWithin/CarWithin/App/BMSCardRenderer.swift /Users/runner/work/CarWithin/CarWithin/App/BMSLiveSummaryView.swift /Users/runner/work/CarWithin/CarWithin/App/BMSOverlay.swift /Users/runner/work/CarWithin/CarWithin/App/BMSVoltageTrendView.swift /Users/runner/work/CarWithin/CarWithin/App/BackgroundKeepAlive.swift /Users/runner/work/CarWithin/CarWithin/App/BrowserReceiverPage.swift /Users/runner/work/CarWithin/CarWithin/App/CarLifeOutput.swift /Users/runner/work/CarWithin/CarWithin/App/CarLinkDirect.swift /Users/runner/work/CarWithin/CarWithin/App/CarLinkRelay.swift /Users/runner/work/CarWithin/CarWithin/App/CarPlayAudio.swift /Users/runner/work/CarWithin/CarWithin/App/CarPlayControlBrowser.swift /Users/runner/work/CarWithin/CarWithin/App/CarPlayControls.swift /Users/runner/work/CarWithin/CarWithin/App/CarPlayInfo.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/ANTBMSClient.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/ANTBMSController.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/AccessoryIdentityStore.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/AirPlayCredentials.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/AppDelegate.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/AppReleaseService.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/AppReleaseViews.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/BLEBootstrap.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/BMSAccessStore.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/BMSCardOrderViewController.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/BMSCardPreviewView.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/BMSCardRenderer.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/BMSLiveSummaryView.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/BMSOverlay.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/BMSVoltageTrendView.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/BackgroundKeepAlive.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/BrowserReceiverPage.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/CarLifeOutput.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/CarLinkDirect.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/CarLinkRelay.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/CarPlayAudio.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/CarPlayControlBrowser.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/CarPlayControls.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/CarPlayInfo.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 Compiling\ Kove450RRRecovery.swift,\ Kove800XEYOutput.swift,\ KoveVideoSourceLease.swift,\ LocalDiagnosticLog.swift,\ LocalTLSIdentity.swift,\ MediaSockets.swift,\ MotorcycleOutput.swift,\ MotorcycleProfile.swift,\ NativeReceiver.swift,\ NinebotH264Encoder.swift,\ NinebotKCPVideo.swift,\ NinebotOutput.swift,\ NinebotProtocol.swift,\ NinebotUDPSocket.swift,\ NinebotVehicleConnection.swift,\ NinebotVehicleKeyStore.swift,\ NinebotVehiclePairingView.swift,\ ProjectionActivity.swift,\ PxcAutoStartProbe.swift,\ PxcConnection.swift,\ ReceiverConfiguration.swift,\ ReceiverViewController.swift,\ SameDeviceProbe.swift /Users/runner/work/CarWithin/CarWithin/App/Kove450RRRecovery.swift /Users/runner/work/CarWithin/CarWithin/App/Kove800XEYOutput.swift /Users/runner/work/CarWithin/CarWithin/App/KoveVideoSourceLease.swift /Users/runner/work/CarWithin/CarWithin/App/LocalDiagnosticLog.swift /Users/runner/work/CarWithin/CarWithin/App/LocalTLSIdentity.swift /Users/runner/work/CarWithin/CarWithin/App/MediaSockets.swift /Users/runner/work/CarWithin/CarWithin/App/MotorcycleOutput.swift /Users/runner/work/CarWithin/CarWithin/App/MotorcycleProfile.swift /Users/runner/work/CarWithin/CarWithin/App/NativeReceiver.swift /Users/runner/work/CarWithin/CarWithin/App/NinebotH264Encoder.swift /Users/runner/work/CarWithin/CarWithin/App/NinebotKCPVideo.swift /Users/runner/work/CarWithin/CarWithin/App/NinebotOutput.swift /Users/runner/work/CarWithin/CarWithin/App/NinebotProtocol.swift /Users/runner/work/CarWithin/CarWithin/App/NinebotUDPSocket.swift /Users/runner/work/CarWithin/CarWithin/App/NinebotVehicleConnection.swift /Users/runner/work/CarWithin/CarWithin/App/NinebotVehicleKeyStore.swift /Users/runner/work/CarWithin/CarWithin/App/NinebotVehiclePairingView.swift /Users/runner/work/CarWithin/CarWithin/App/ProjectionActivity.swift /Users/runner/work/CarWithin/CarWithin/App/PxcAutoStartProbe.swift /Users/runner/work/CarWithin/CarWithin/App/PxcConnection.swift /Users/runner/work/CarWithin/CarWithin/App/ReceiverConfiguration.swift /Users/runner/work/CarWithin/CarWithin/App/ReceiverViewController.swift /Users/runner/work/CarWithin/CarWithin/App/SameDeviceProbe.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+Failed frontend command:
+/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -filelist /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/sources-1 -primary-file /Users/runner/work/CarWithin/CarWithin/App/Kove450RRRecovery.swift -primary-file /Users/runner/work/CarWithin/CarWithin/App/Kove800XEYOutput.swift -primary-file /Users/runner/work/CarWithin/CarWithin/App/KoveVideoSourceLease.swift -primary-file /Users/runner/work/CarWithin/CarWithin/App/LocalDiagnosticLog.swift -primary-file /Users/runner/work/CarWithin/CarWithin/App/LocalTLSIdentity.swift -primary-file /Users/runner/work/CarWithin/CarWithin/App/MediaSockets.swift -primary-file /Users/runner/work/CarWithin/CarWithin/App/MotorcycleOutput.swift -primary-file /Users/runner/work/CarWithin/CarWithin/App/MotorcycleProfile.swift -primary-file /Users/runner/work/CarWithin/CarWithin/App/NativeReceiver.swift -primary-file /Users/runner/work/CarWithin/CarWithin/App/NinebotH264Encoder.swift -primary-file /Users/runner/work/CarWithin/CarWithin/App/NinebotKCPVideo.swift -primary-file /Users/runner/work/CarWithin/CarWithin/App/NinebotOutput.swift -primary-file /Users/runner/work/CarWithin/CarWithin/App/NinebotProtocol.swift -primary-file /Users/runner/work/CarWithin/CarWithin/App/NinebotUDPSocket.swift -primary-file /Users/runner/work/CarWithin/CarWithin/App/NinebotVehicleConnection.swift -primary-file /Users/runner/work/CarWithin/CarWithin/App/NinebotVehicleKeyStore.swift -primary-file /Users/runner/work/CarWithin/CarWithin/App/NinebotVehiclePairingView.swift -primary-file /Users/runner/work/CarWithin/CarWithin/App/ProjectionActivity.swift -primary-file /Users/runner/work/CarWithin/CarWithin/App/PxcAutoStartProbe.swift -primary-file /Users/runner/work/CarWithin/CarWithin/App/PxcConnection.swift -primary-file /Users/runner/work/CarWithin/CarWithin/App/ReceiverConfiguration.swift -primary-file /Users/runner/work/CarWithin/CarWithin/App/ReceiverViewController.swift -primary-file /Users/runner/work/CarWithin/CarWithin/App/SameDeviceProbe.swift -supplementary-output-file-map /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/supplementaryOutputs-4 -target arm64-apple-ios16.0 -module-can-import-version Darwin 377.120.8 0 -module-can-import-version DeveloperToolsSupport 23.40.26 23.40.26 -module-can-import-version Foundation 5026.5.4 5026.5.4 -module-can-import OpenCfMotoCore -module-can-import-version Security 61901.120.67 61901.120.67 -module-can-import-version SwiftUI 7.5.3 7.5.3 -module-can-import-version UIKit 9126.5.5.2 9126.5.5 -disable-cross-import-overlay-search -swift-module-cross-import AVKit /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/System/Library/Frameworks/AVKit.framework/Modules/AVKit.swiftcrossimport/SwiftUI.swiftoverlay -swift-module-cross-import AVKit /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/AVKit.framework/Modules/AVKit.swiftcrossimport/SwiftUI.swiftoverlay -swift-module-cross-import AppIntents /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/System/Library/Frameworks/AppIntents.framework/Modules/AppIntents.swiftcrossimport/SwiftUI.swiftoverlay -swift-module-cross-import AppIntents /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/System/Library/Frameworks/AppIntents.framework/Modules/AppIntents.swiftcrossimport/UIKit.swiftoverlay -swift-module-cross-import AppIntents /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/AppIntents.framework/Modules/AppIntents.swiftcrossimport/SwiftUI.swiftoverlay -swift-module-cross-import AppIntents /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/AppIntents.framework/Modules/AppIntents.swiftcrossimport/UIKit.swiftoverlay -swift-module-cross-import Darwin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/usr/include/Darwin.swiftcrossimport/xlocale.swiftoverlay -swift-module-cross-import PhotosUI /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/System/Library/Frameworks/PhotosUI.framework/Modules/PhotosUI.swiftcrossimport/SwiftUI.swiftoverlay -swift-module-cross-import PhotosUI /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/System/Library/Frameworks/PhotosUI.framework/Modules/PhotosUI.swiftcrossimport/WidgetKit.swiftoverlay -swift-module-cross-import PhotosUI /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/PhotosUI.framework/Modules/PhotosUI.swiftcrossimport/SwiftUI.swiftoverlay -swift-module-cross-import PhotosUI /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/PhotosUI.framework/Modules/PhotosUI.swiftcrossimport/WidgetKit.swiftoverlay -swift-module-cross-import RelevanceKit /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/System/Library/Frameworks/RelevanceKit.framework/Modules/RelevanceKit.swiftcrossimport/MapKit.swiftoverlay -swift-module-cross-import RelevanceKit /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/RelevanceKit.framework/Modules/RelevanceKit.swiftcrossimport/MapKit.swiftoverlay -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libAppIntentsMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#AppIntentsMacros -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libFoundationMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#FoundationMacros -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libObservationMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#ObservationMacros -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libPreviewsMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#PreviewsMacros -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#SwiftMacros -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libSwiftUIMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#SwiftUIMacros -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libTipKitMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#TipKitMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/TDSCarKit-dependencies-1.json -debug-module-path /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/TDSCarKit.swiftmodule -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -I /Users/runner/work/CarWithin/CarWithin/build/source/Build/Products/Release-iphoneos -F /Users/runner/work/CarWithin/CarWithin/build/source/Build/Products/Release-iphoneos/PackageFrameworks -F /Users/runner/work/CarWithin/CarWithin/build/source/Build/Products/Release-iphoneos -no-color-diagnostics -Xcc -fno-color-diagnostics -g -debug-info-format\=dwarf -dwarf-version\=4 -module-cache-path /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -swift-version 5 -O -serialize-debugging-options -const-gather-protocols-file /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/TDSCarKit_const_extract_protocols.json -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/runner/work/CarWithin/CarWithin/build/source/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/runner/work/CarWithin/CarWithin -file-compilation-dir /Users/runner/work/CarWithin/CarWithin -Xcc -ivfsstatcache -Xcc /Users/runner/work/CarWithin/CarWithin/build/source/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -Xcc -I/Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/swift-overrides.hmap -Xcc -iquote -Xcc /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/TDSCarKit-generated-files.hmap -Xcc -I/Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/TDSCarKit-own-target-headers.hmap -Xcc -I/Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/TDSCarKit-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit-a820119691a99b97ca6e3178b25dbb34-VFS-iphoneos/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/TDSCarKit-project-headers.hmap -Xcc -I/Users/runner/work/CarWithin/CarWithin/build/source/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/CarWithin/CarWithin/Sources/CTDSCarKitCrypto/include -Xcc -I/Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/DerivedSources -import-objc-header /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/TDSCarKit-primary-Bridging-header.pch -no-auto-bridging-header-chaining -module-name TDSCarKit -frontend-parseable-output -disable-clang-spi -clang-target arm64-apple-ios26.5 -target-sdk-version 26.5 -target-sdk-name iphoneos26.5 -in-process-plugin-server-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -o /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/Kove450RRRecovery.o -o /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/Kove800XEYOutput.o -o /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/KoveVideoSourceLease.o -o /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/LocalDiagnosticLog.o -o /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/LocalTLSIdentity.o -o /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/MediaSockets.o -o /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/MotorcycleOutput.o -o /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/MotorcycleProfile.o -o /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/NativeReceiver.o -o /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/NinebotH264Encoder.o -o /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/NinebotKCPVideo.o -o /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/NinebotOutput.o -o /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/NinebotProtocol.o -o /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/NinebotUDPSocket.o -o /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/NinebotVehicleConnection.o -o /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/NinebotVehicleKeyStore.o -o /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/NinebotVehiclePairingView.o -o /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/ProjectionActivity.o -o /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/PxcAutoStartProbe.o -o /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/PxcConnection.o -o /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/ReceiverConfiguration.o -o /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/ReceiverViewController.o -o /Users/runner/work/CarWithin/CarWithin/build/source/Build/Intermediates.noindex/TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/SameDeviceProbe.o -index-unit-output-path /TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/Kove450RRRecovery.o -index-unit-output-path /TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/Kove800XEYOutput.o -index-unit-output-path /TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/KoveVideoSourceLease.o -index-unit-output-path /TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/LocalDiagnosticLog.o -index-unit-output-path /TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/LocalTLSIdentity.o -index-unit-output-path /TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/MediaSockets.o -index-unit-output-path /TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/MotorcycleOutput.o -index-unit-output-path /TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/MotorcycleProfile.o -index-unit-output-path /TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/NativeReceiver.o -index-unit-output-path /TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/NinebotH264Encoder.o -index-unit-output-path /TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/NinebotKCPVideo.o -index-unit-output-path /TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/NinebotOutput.o -index-unit-output-path /TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/NinebotProtocol.o -index-unit-output-path /TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/NinebotUDPSocket.o -index-unit-output-path /TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/NinebotVehicleConnection.o -index-unit-output-path /TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/NinebotVehicleKeyStore.o -index-unit-output-path /TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/NinebotVehiclePairingView.o -index-unit-output-path /TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/ProjectionActivity.o -index-unit-output-path /TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/PxcAutoStartProbe.o -index-unit-output-path /TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/PxcConnection.o -index-unit-output-path /TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/ReceiverConfiguration.o -index-unit-output-path /TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/ReceiverViewController.o -index-unit-output-path /TDSCarKit.build/Release-iphoneos/TDSCarKit.build/Objects-normal/arm64/SameDeviceProbe.o
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/Kove450RRRecovery.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/Kove800XEYOutput.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/KoveVideoSourceLease.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/LocalDiagnosticLog.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/LocalTLSIdentity.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/MediaSockets.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/MotorcycleOutput.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/MotorcycleProfile.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/NativeReceiver.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/NinebotH264Encoder.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/NinebotKCPVideo.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/NinebotOutput.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/NinebotProtocol.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/NinebotUDPSocket.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/NinebotVehicleConnection.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/NinebotVehicleKeyStore.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+/Users/runner/work/CarWithin/CarWithin/App/NinebotVehicleKeyStore.swift:54:15: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+              [record.confirmedKey, record.pendingKey].allSatisfy({ $0 == nil || $0!.count == 32 || $0!.count == 16 })
+              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/NinebotVehiclePairingView.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/ProjectionActivity.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/PxcAutoStartProbe.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/PxcConnection.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/ReceiverConfiguration.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/ReceiverViewController.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+/Users/runner/work/CarWithin/CarWithin/App/ReceiverViewController.swift:4170:20: warning: 'showsRouteButton' was deprecated in iOS 13.0: Use AVRoutePickerView instead.
+            slider.showsRouteButton = false
+                   ^
+
+SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/SameDeviceProbe.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+    cd /Users/runner/work/CarWithin/CarWithin
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling CarPlayMediaSession.swift, CarPlayPictureInPicture.swift, CarScreenStore.swift, CfmotoOutput.swift, DebugLogViewerController.swift, DeclaredJPEGOutput.swift, DeclaredJPEGProtocol.swift, DisplayViewArea.swift, EasyConnDiscovery.swift, EasyConnHuidSigner.swift, EasyConnLegacyBridge.swift, EryaConnection.swift, EryaProtocol.swift, EylinkOutput.swift, FragmentedMP4.swift, H264Surface.swift, HTTPSConfiguration.swift, HandlebarBluetoothControl.swift, InstrumentVideoCanvas.swift, Kove24Connection.swift, Kove24Output.swift, Kove24Protocol.swift, Kove450RRConnection.swift, Kove450RRProtocol.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+
+** BUILD FAILED **
+
+
+The following build commands failed:
+	SwiftCompile normal arm64 Compiling\ Kove450RRRecovery.swift,\ Kove800XEYOutput.swift,\ KoveVideoSourceLease.swift,\ LocalDiagnosticLog.swift,\ LocalTLSIdentity.swift,\ MediaSockets.swift,\ MotorcycleOutput.swift,\ MotorcycleProfile.swift,\ NativeReceiver.swift,\ NinebotH264Encoder.swift,\ NinebotKCPVideo.swift,\ NinebotOutput.swift,\ NinebotProtocol.swift,\ NinebotUDPSocket.swift,\ NinebotVehicleConnection.swift,\ NinebotVehicleKeyStore.swift,\ NinebotVehiclePairingView.swift,\ ProjectionActivity.swift,\ PxcAutoStartProbe.swift,\ PxcConnection.swift,\ ReceiverConfiguration.swift,\ ReceiverViewController.swift,\ SameDeviceProbe.swift /Users/runner/work/CarWithin/CarWithin/App/Kove450RRRecovery.swift /Users/runner/work/CarWithin/CarWithin/App/Kove800XEYOutput.swift /Users/runner/work/CarWithin/CarWithin/App/KoveVideoSourceLease.swift /Users/runner/work/CarWithin/CarWithin/App/LocalDiagnosticLog.swift /Users/runner/work/CarWithin/CarWithin/App/LocalTLSIdentity.swift /Users/runner/work/CarWithin/CarWithin/App/MediaSockets.swift /Users/runner/work/CarWithin/CarWithin/App/MotorcycleOutput.swift /Users/runner/work/CarWithin/CarWithin/App/MotorcycleProfile.swift /Users/runner/work/CarWithin/CarWithin/App/NativeReceiver.swift /Users/runner/work/CarWithin/CarWithin/App/NinebotH264Encoder.swift /Users/runner/work/CarWithin/CarWithin/App/NinebotKCPVideo.swift /Users/runner/work/CarWithin/CarWithin/App/NinebotOutput.swift /Users/runner/work/CarWithin/CarWithin/App/NinebotProtocol.swift /Users/runner/work/CarWithin/CarWithin/App/NinebotUDPSocket.swift /Users/runner/work/CarWithin/CarWithin/App/NinebotVehicleConnection.swift /Users/runner/work/CarWithin/CarWithin/App/NinebotVehicleKeyStore.swift /Users/runner/work/CarWithin/CarWithin/App/NinebotVehiclePairingView.swift /Users/runner/work/CarWithin/CarWithin/App/ProjectionActivity.swift /Users/runner/work/CarWithin/CarWithin/App/PxcAutoStartProbe.swift /Users/runner/work/CarWithin/CarWithin/App/PxcConnection.swift /Users/runner/work/CarWithin/CarWithin/App/ReceiverConfiguration.swift /Users/runner/work/CarWithin/CarWithin/App/ReceiverViewController.swift /Users/runner/work/CarWithin/CarWithin/App/SameDeviceProbe.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+	SwiftCompile normal arm64 /Users/runner/work/CarWithin/CarWithin/App/NinebotVehicleKeyStore.swift (in target 'TDSCarKit' from project 'TDSCarKit')
+	Building project TDSCarKit with scheme TDSCarKit and configuration Release
+(3 failures)
