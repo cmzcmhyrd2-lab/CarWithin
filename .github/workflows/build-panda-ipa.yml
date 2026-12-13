@@ -11,18 +11,16 @@ permissions:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
+
+env:
+  IPA_NAME: CarWithin-PandaMini-unsigned.ipa
+  BUNDLE_ID: com.hanlinzhou.SameDeviceCarPlayPoC
 
 jobs:
   build:
     runs-on: macos-latest
-    timeout-minutes: 90
-
-    env:
-      # 熊猫 mini 适配补丁：只改 App/ 下 5 个 Swift 文件
-      PANDA_PATCH_URL: https://aka.doubaocdn.com/s/6hUAecgHlj
-      IPA_NAME: CarWithin-PandaMini-unsigned.ipa
-      BUNDLE_ID: com.hanlinzhou.SameDeviceCarPlayPoC
+    timeout-minutes: 120
 
     steps:
       - name: Checkout
@@ -39,7 +37,9 @@ jobs:
       - name: Apply panda mini patch
         run: |
           set -euo pipefail
-          curl -fsSL "$PANDA_PATCH_URL" -o "$RUNNER_TEMP/panda-mini.patch"
+          URL="$(tr -d '\r\n' < .github/panda-mini/patch-url.txt)"
+          echo "补丁地址: $URL"
+          curl -fsSL "$URL" -o "$RUNNER_TEMP/panda-mini.patch"
           if git apply --check "$RUNNER_TEMP/panda-mini.patch"; then
             git apply -v "$RUNNER_TEMP/panda-mini.patch"
             echo "已应用补丁"
@@ -54,19 +54,18 @@ jobs:
 
       - name: Build (unsigned, Release, device)
         run: |
-          set -euo pipefail
+          set -o pipefail
           xcodebuild \
             -project TDSCarKit.xcodeproj \
             -scheme TDSCarKit \
             -configuration Release \
             -sdk iphoneos \
-            -destination 'generic/platform=iOS' \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
             PRODUCT_BUNDLE_IDENTIFIER="$BUNDLE_ID" \
             -derivedDataPath build/source \
-            build
+            build 2>&1 | tee build.log
 
       - name: Package unsigned IPA
         run: |
@@ -115,3 +114,21 @@ jobs:
             git commit -m "chore(panda): 写入熊猫 mini 适配源码 [skip ci]"
             git push origin "HEAD:$GITHUB_REF_NAME"
           fi
+
+      - name: Report failure log
+        if: failure()
+        run: |
+          set -euo pipefail
+          mkdir -p ci-logs
+          {
+            echo "run_id: $GITHUB_RUN_ID"
+            echo "sha: $GITHUB_SHA"
+            echo "ref: $GITHUB_REF_NAME"
+            echo "--- tail build.log ---"
+            tail -n 900 build.log 2>/dev/null || echo "无 build.log"
+          } > ci-logs/build-failure.log
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f ci-logs/build-failure.log
+          git commit -m "ci(panda): 记录编译失败日志 [skip ci]"
+          git push origin "HEAD:$GITHUB_REF_NAME"
