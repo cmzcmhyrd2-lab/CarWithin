@@ -103,3 +103,5 @@ jobs:
           path: build.log
           retention-days: 7
           if-no-files-found: warn
+
+# T-004 retrigger: attempt 2（#9/#10 因 macOS Runner 容量被取消，重新排队）
