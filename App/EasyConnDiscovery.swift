@@ -7,21 +7,31 @@ final class EasyConnDiscovery: NSObject, NetServiceBrowserDelegate, NetServiceDe
     private let browser = NetServiceBrowser()
     private var services: [NetService] = []
     private var result: Endpoint?
+    /// 优先实例名未命中时保留首个合法结果，等搜索超时后再回退使用。
+    private var fallbackResult: Endpoint?
     private let completed = DispatchSemaphore(value: 0)
     private let expected: String?
     private let decodesVogeTXT: Bool
-    init(expected: String?, decodesVogeTXT: Bool = false) {
+    private let preferEasyConnName: Bool
+    private let log: ((String) -> Void)?
+    init(expected: String?, decodesVogeTXT: Bool = false,
+         preferEasyConnName: Bool = false, log: ((String) -> Void)? = nil) {
         self.expected = expected
         self.decodesVogeTXT = decodesVogeTXT
+        self.preferEasyConnName = preferEasyConnName
+        self.log = log
     }
-    static func find(expected: String?, timeout: Double = 4, decodesVogeTXT: Bool = false) -> Endpoint? {
+    static func find(expected: String?, timeout: Double = 4, decodesVogeTXT: Bool = false,
+                     preferEasyConnName: Bool = false, log: ((String) -> Void)? = nil) -> Endpoint? {
         precondition(!Thread.isMainThread)
-        let search = EasyConnDiscovery(expected: expected, decodesVogeTXT: decodesVogeTXT)
+        let search = EasyConnDiscovery(expected: expected, decodesVogeTXT: decodesVogeTXT,
+                                       preferEasyConnName: preferEasyConnName, log: log)
         DispatchQueue.main.async { search.browser.delegate = search; search.browser.searchForServices(ofType: "_EasyConn._tcp.", inDomain: "local.") }
         _ = search.completed.wait(timeout: .now() + timeout)
         var endpoint: Endpoint?
         DispatchQueue.main.sync {
-            endpoint = search.result
+            // 优先实例名未命中时，超时后回退到首个合法服务。
+            endpoint = search.result ?? search.fallbackResult
             search.browser.stop(); search.browser.delegate = nil
             search.services.forEach { $0.stop(); $0.delegate = nil }
         }
@@ -57,8 +67,19 @@ final class EasyConnDiscovery: NSObject, NetServiceBrowserDelegate, NetServiceDe
                       getnameinfo(sa, socklen_t(data.count), &host, socklen_t(host.count), nil, 0, NI_NUMERICHOST) == 0 else { return nil }
                 return String(cString: host)
             }
-            guard let ip, !ip.hasPrefix("127."), expected == nil || expected == ip else { continue }
-            result = Endpoint(address: ip, port: port, package: package); completed.signal(); return
+            if let ip, !ip.hasPrefix("127."), expected == nil || expected == ip {
+                if preferEasyConnName {
+                    log?("EasyConn mDNS 解析：name=\(sender.name) port=\(port) ipv4=\(ip) txt=[\(txt.keys.sorted().joined(separator: ","))]")
+                    // 驾驶伴侣 §1.6：实例名需含 EasyConn（忽略大小写，尾随 " (N)" 后缀不影响 contains）。
+                    if sender.name.lowercased().contains("easyconn") {
+                        result = Endpoint(address: ip, port: port, package: package); completed.signal(); return
+                    }
+                    // 不优先但合法：先记下首个备选，继续等其他服务，超时再回退。
+                    if fallbackResult == nil { fallbackResult = Endpoint(address: ip, port: port, package: package) }
+                    continue
+                }
+                result = Endpoint(address: ip, port: port, package: package); completed.signal(); return
+            }
         }
     }
 

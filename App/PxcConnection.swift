@@ -213,6 +213,9 @@ final class PxcConnection: @unchecked Sendable {
         /// 熊猫 mini：`supportCodec == 4` 或 `touchMode` bit0 为 0 时车机只接受单点触控。
         var singleTouchOnly = false
 
+        /// 熊猫 mini：§3 offset 24，bit1 横向拉伸 / bit2 禁多线程编码 / bit4 强制软编 / bit8 固定码率。
+        var capScreenMode: UInt8 = 0
+
         var replyPayload: Data {
             var payload = Data()
             payload.appendLE(encoder)
@@ -235,9 +238,45 @@ final class PxcConnection: @unchecked Sendable {
         if isPanda, rawOrientation == 2 || rawOrientation == 4, width > height {
             swap(&width, &height)
         }
+        let rawCapScreenMode = body.count >= 25 ? body[body.startIndex + 24] : 0
+        // 驾驶伴侣 §3：竖屏上限 1080×1920，横屏 1920×1080，面积不超过 1920×1080。
+        if isPanda {
+            guard (240...4096).contains(width), (240...4096).contains(height) else {
+                throw TailingError.protocolFailure("仪表媒体尺寸超出安全范围：\(width)×\(height)")
+            }
+            func pandaFits(_ w: Int, _ h: Int) -> Bool {
+                max(w, h) <= 1920 && min(w, h) <= 1080 && w * h <= 1920 * 1080
+            }
+            // 超限不直接报错，先按比例把长边每次 −16 递减（短边同步按原宽高比缩放）。
+            var guardCount = 0
+            while !pandaFits(width, height), guardCount < 2_000 {
+                let longEdge = max(width, height), shortEdge = min(width, height)
+                let nextLong = longEdge - 16
+                let scaledShort = max(240, shortEdge * nextLong / longEdge)
+                if width >= height { width = nextLong; height = scaledShort }
+                else { height = nextLong; width = scaledShort }
+                guardCount += 1
+            }
+            guard pandaFits(width, height) else {
+                throw TailingError.protocolFailure("仪表媒体尺寸超出安全范围：\(width)×\(height)")
+            }
+            // 16 对齐：余量 > 8 向上补 16，否则 & ~15；随后夹紧在 240…(该边上限 & ~15)。
+            func align16(_ value: Int) -> Int {
+                let remainder = value % 16
+                return remainder > 8 ? value + (16 - remainder) : value - remainder
+            }
+            width = align16(width); height = align16(height)
+            let longLimit = 1920 & ~15, shortLimit = 1080 & ~15
+            if width >= height { width = min(width, longLimit); height = min(height, shortLimit) }
+            else { height = min(height, longLimit); width = min(width, shortLimit) }
+            width = max(width, 240); height = max(height, 240)
+        }
         let validBounds: Bool
-        if variant == .cfmoto800MTX || isPanda {
+        if variant == .cfmoto800MTX {
             validBounds = (240...1920).contains(width) && (240...1920).contains(height) && width * height <= 1920 * 1080
+        } else if isPanda {
+            // 熊猫 mini 已在上方规范化并逐项校验。
+            validBounds = true
         } else {
             validBounds = (240...1920).contains(width) && (240...1080).contains(height)
         }
@@ -281,7 +320,9 @@ final class PxcConnection: @unchecked Sendable {
             : MediaSize(width: width & ~1, height: evenHeight, fps: fps)
         let replyEncoder: UInt32
         switch variant {
-        case .easyConnLegacy, .standard, .nwt150Pro2025, .qj600RS, .ns150gx25, .ufr150vvl, .cfmoto800MTX, .pandaMini: replyEncoder = encoder == 0 ? 2 : encoder
+        case .easyConnLegacy, .standard, .nwt150Pro2025, .qj600RS, .ns150gx25, .ufr150vvl, .cfmoto800MTX: replyEncoder = encoder == 0 ? 2 : encoder
+        // 驾驶伴侣 §3/§4.2：4 表示软编 x264，2 表示硬编；iOS 侧只有 VideoToolbox 硬编，故把 4 降级回执为 2。
+        case .pandaMini: replyEncoder = (encoder == 0 || encoder == 4) ? 2 : encoder
         case .ns150la, .ns125la: replyEncoder = 3
         case .zontes150D: replyEncoder = 2
         case .yilianTravel: replyEncoder = 0
@@ -291,7 +332,8 @@ final class PxcConnection: @unchecked Sendable {
                                     extensionFlag: extensionFlag, yilian: yilian,
                                     bitRate: negotiatedBitRate,
                                     orientation: isPanda ? rawOrientation : 0,
-                                    singleTouchOnly: singleTouchOnly)
+                                    singleTouchOnly: singleTouchOnly,
+                                    capScreenMode: isPanda ? rawCapScreenMode : 0)
     }
 
     static func validatedMediaSize(_ body: Data) throws -> MediaSize {
@@ -308,7 +350,8 @@ final class PxcConnection: @unchecked Sendable {
         if discoversEasyConn {
             // NS150LA and NS150GX (2025) hotspots use the fixed PXC probe port without mDNS.
             if !variant.skipsEasyConnDiscovery, let endpoint = EasyConnDiscovery.find(
-                expected: targetIP.isEmpty ? nil : targetIP, decodesVogeTXT: variant == .voge250RR),
+                expected: targetIP.isEmpty ? nil : targetIP, decodesVogeTXT: variant == .voge250RR,
+                preferEasyConnName: variant == .pandaMini, log: variant == .pandaMini ? log : nil),
                 variant != .nwt150Pro2025 || TailingDiscovery.isOnSameSubnet(localIP: localIP, peerIP: endpoint.address) {
                 targetIP = endpoint.address; probePort = endpoint.port; discoveryPackage = endpoint.package
                 log("EasyConn mDNS：\(endpoint.address):\(endpoint.port)，\(endpoint.package)")
@@ -393,7 +436,18 @@ final class PxcConnection: @unchecked Sendable {
         let reply = try TailingProtocol.readControl { try socket.readExactly($0, timeout: timeout(4)) }
         let text = String(data: reply.payload, encoding: .utf8) ?? ""
         log("\(dashboard) 探测#\(attempt) ← 0x\(String(format: "%08x", reply.command)) \(text)")
-        guard reply.command == Command.probeAck, try TailingProtocol.object(reply.payload)["status"] as? Bool == true else {
+        // 驾驶伴侣 §1.6：`status` 官方按字符串比较（忽略大小写），但部分车机回 JSON 布尔。
+        // 这里双兼容，其它值（false / "false" / 缺省）仍判拒绝。
+        let statusField = (try? TailingProtocol.object(reply.payload))?["status"]
+        var statusAccepted = false
+        if let statusField {
+            if let flag = statusField as? Bool {
+                statusAccepted = flag
+            } else if let string = statusField as? String {
+                statusAccepted = string.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() == "true"
+            }
+        }
+        guard reply.command == Command.probeAck, statusAccepted else {
             throw TailingError.protocolFailure("仪表拒绝了投屏探测：\(text)")
         }
         log("\(dashboard) 仪表同意投屏，正在等它回连 \(Port.control)/\(variant.reverseMediaPorts.media)/\(variant.reverseMediaPorts.video)")
@@ -566,9 +620,12 @@ final class PxcConnection: @unchecked Sendable {
     private func control(_ socket: TailingSocket, _ request: TailingProtocol.Control) throws {
         switch request.command {
         case Command.enableEncryption where variant == .pandaMini:
-            // 驾驶伴侣 §1.7：该命令返回 0 时手机侧 socket 会切到 b2 加密封装；本版本未实现。
-            log("\(dashboard) 收到 0x000107c0 加密通道切换请求，当前版本未实现 b2 加密封装")
-            throw TailingError.protocolFailure("车机要求启用 PXC 加密通道（0x107C0），当前版本暂不支持，请导出日志反馈")
+            // 驾驶伴侣 §1.7：该命令返回 0 时手机侧会把 socket 切到 b2 加密封装。本版本不实现加密，
+            // 按分发器规范回 0x80000010（UNSUPPORT）明确拒绝，并保持明文会话不断链。
+            let head = request.payload.prefix(64).map { String(format: "%02x", $0) }.joined()
+            log("\(dashboard) 收到 0x000107c0 加密通道切换请求（\(request.payload.count) 字节，前 64 字节=\(head)）")
+            try socket.write(TailingProtocol.control(Command.unsupported, identifier: request.identifier, payload: Data()))
+            log("\(dashboard) → 已回 0x80000010 (UNSUPPORT) 并保持明文会话")
         case Command.channelControl:
             try reply(socket, request, payload: Data())
             if variant.usesWakeProbe { log("\(dashboard) 主控制通道握手 0x00010000 → 0x00010001") }
@@ -905,7 +962,7 @@ final class PxcConnection: @unchecked Sendable {
             configured = true
             condition.broadcast()
             condition.unlock()
-            log("\(dashboard) 仪表要求 \(width)×\(height)，原始帧率=\(capture.reportedFPS.map(String.init) ?? "缺省")，帧率参考=\(fps)，回应编码字段=\(encoder) → 回 17（\(alignedWidth)×\(alignedHeight)） orientation=\(capture.orientation) bitRate=\(capture.bitRate ?? 0) singleTouch=\(capture.singleTouchOnly)")
+            log("\(dashboard) 仪表要求 \(width)×\(height)，原始帧率=\(capture.reportedFPS.map(String.init) ?? "缺省")，帧率参考=\(fps)，回应编码字段=\(encoder) → 回 17（\(alignedWidth)×\(alignedHeight)） orientation=\(capture.orientation) bitRate=\(capture.bitRate ?? 0) singleTouch=\(capture.singleTouchOnly) capScreenMode=0x\(String(format: "%02x", capture.capScreenMode)) tailBytes=\(max(0, body.count - 32))")
         case Command.getVersion:
             var payload = Data()
             // 驾驶伴侣 §2：0x0030 应答 int32 5002 + int32 1；其它档位保持 3 + 1。
