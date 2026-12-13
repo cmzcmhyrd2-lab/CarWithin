@@ -1,0 +1,117 @@
+name: Build Panda mini unsigned IPA
+
+# 为「2023 款吉利熊猫 mini（EasyConn Wi-Fi）」构建未签名 IPA。
+on:
+  push:
+    branches: [panda-mini]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 90
+
+    env:
+      # 熊猫 mini 适配补丁：只改 App/ 下 5 个 Swift 文件
+      PANDA_PATCH_URL: https://aka.doubaocdn.com/s/6hUAecgHlj
+      IPA_NAME: CarWithin-PandaMini-unsigned.ipa
+      BUNDLE_ID: com.hanlinzhou.SameDeviceCarPlayPoC
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Toolchain info
+        run: |
+          xcodebuild -version
+          python3 --version
+          sw_vers
+
+      - name: Apply panda mini patch
+        run: |
+          set -euo pipefail
+          curl -fsSL "$PANDA_PATCH_URL" -o "$RUNNER_TEMP/panda-mini.patch"
+          if git apply --check "$RUNNER_TEMP/panda-mini.patch"; then
+            git apply -v "$RUNNER_TEMP/panda-mini.patch"
+            echo "已应用补丁"
+          else
+            git apply --check --reverse "$RUNNER_TEMP/panda-mini.patch"
+            echo "源码已包含改动，跳过"
+          fi
+          git --no-pager diff --stat
+
+      - name: Generate Xcode project
+        run: python3 Tools/generate_project.py
+
+      - name: Build (unsigned, Release, device)
+        run: |
+          set -euo pipefail
+          xcodebuild \
+            -project TDSCarKit.xcodeproj \
+            -scheme TDSCarKit \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            PRODUCT_BUNDLE_IDENTIFIER="$BUNDLE_ID" \
+            -derivedDataPath build/source \
+            build
+
+      - name: Package unsigned IPA
+        run: |
+          set -euo pipefail
+          APP="build/source/Build/Products/Release-iphoneos/TDSCarKit.app"
+          test -d "$APP"
+          rm -rf Payload "$IPA_NAME"
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          zip -qry "$IPA_NAME" Payload
+          rm -rf Payload
+          ls -lh "$IPA_NAME"
+          shasum -a 256 "$IPA_NAME" | tee "$IPA_NAME.sha256"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist"
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CarWithin-PandaMini-unsigned
+          path: |
+            ${{ env.IPA_NAME }}
+            ${{ env.IPA_NAME }}.sha256
+          retention-days: 30
+
+      - name: Publish release asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release view panda-mini-unsigned >/dev/null 2>&1 || \
+            gh release create panda-mini-unsigned \
+              --target "$GITHUB_SHA" \
+              --title "CarWithin 熊猫 mini 未签名 IPA" \
+              --notes "吉利熊猫 mini（2023）适配版，未签名，需自签后安装。"
+          gh release upload panda-mini-unsigned "$IPA_NAME" "$IPA_NAME.sha256" --clobber
+
+      - name: Commit applied sources back to branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add App
+          if git diff --cached --quiet; then
+            echo "源码已是最新，无需回写"
+          else
+            git commit -m "chore(panda): 写入熊猫 mini 适配源码 [skip ci]"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi
