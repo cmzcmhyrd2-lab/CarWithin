@@ -1,6 +1,7 @@
 name: Build Panda mini unsigned IPA
 
 # 为「2023 款吉利熊猫 mini（EasyConn Wi-Fi）」构建未签名 IPA。
+# T-003：不再依赖仓库外的 patch，直接构建分支内的真实源码。
 on:
   push:
     branches: [panda-mini]
@@ -33,21 +34,6 @@ jobs:
           xcodebuild -version
           python3 --version
           sw_vers
-
-      - name: Apply panda mini patch
-        run: |
-          set -euo pipefail
-          URL="$(tr -d '\r\n' < .github/panda-mini/patch-url.txt)"
-          echo "补丁地址: $URL"
-          curl -fsSL "$URL" -o "$RUNNER_TEMP/panda-mini.patch"
-          if git apply --check "$RUNNER_TEMP/panda-mini.patch"; then
-            git apply -v "$RUNNER_TEMP/panda-mini.patch"
-            echo "已应用补丁"
-          else
-            git apply --check --reverse "$RUNNER_TEMP/panda-mini.patch"
-            echo "源码已包含改动，跳过"
-          fi
-          git --no-pager diff --stat
 
       - name: Generate Xcode project
         run: python3 Tools/generate_project.py
@@ -95,40 +81,25 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          gh release view panda-mini-unsigned >/dev/null 2>&1 || \
-            gh release create panda-mini-unsigned \
-              --target "$GITHUB_SHA" \
-              --title "CarWithin 熊猫 mini 未签名 IPA" \
-              --notes "吉利熊猫 mini（2023）适配版，未签名，需自签后安装。"
-          gh release upload panda-mini-unsigned "$IPA_NAME" "$IPA_NAME.sha256" --clobber
-
-      - name: Commit applied sources back to branch
-        run: |
-          set -euo pipefail
+          # 把 Release 标签强制指向本次编译的提交，保证「Source code」与 IPA 完全同步。
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add App
-          if git diff --cached --quiet; then
-            echo "源码已是最新，无需回写"
+          git tag -f panda-mini-unsigned "$GITHUB_SHA"
+          git push -f origin "refs/tags/panda-mini-unsigned"
+          if gh release view panda-mini-unsigned >/dev/null 2>&1; then
+            echo "Release 已存在，仅覆盖资产"
           else
-            git commit -m "chore(panda): 写入熊猫 mini 适配源码 [skip ci]"
-            git push origin "HEAD:$GITHUB_REF_NAME"
+            gh release create panda-mini-unsigned --verify-tag \
+              --title "CarWithin 熊猫 mini 未签名 IPA" \
+              --notes "吉利熊猫 mini（2023）适配版，未签名，需自签后安装。"
           fi
+          gh release upload panda-mini-unsigned "$IPA_NAME" "$IPA_NAME.sha256" --clobber
 
       - name: Report failure log
         if: failure()
-        run: |
-          set -euo pipefail
-          mkdir -p ci-logs
-          {
-            echo "run_id: $GITHUB_RUN_ID"
-            echo "sha: $GITHUB_SHA"
-            echo "ref: $GITHUB_REF_NAME"
-            echo "--- tail build.log ---"
-            tail -n 900 build.log 2>/dev/null || echo "无 build.log"
-          } > ci-logs/build-failure.log
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f ci-logs/build-failure.log
-          git commit -m "ci(panda): 记录编译失败日志 [skip ci]"
-          git push origin "HEAD:$GITHUB_REF_NAME"
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-failure-log
+          path: build.log
+          retention-days: 7
+          if-no-files-found: warn
