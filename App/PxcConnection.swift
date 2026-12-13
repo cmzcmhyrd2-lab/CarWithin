@@ -57,6 +57,10 @@ final class PxcConnection: @unchecked Sendable {
         static let heartbeatAck: UInt32 = 0x70000001
         static let probe: UInt32 = 0x70000010
         static let probeAck: UInt32 = 0x70000011
+        /// 驾驶伴侣 §1.7：`0x107C0` 返回 0 时车机要求把 PXC socket 切到 b2 加密封装。
+        static let enableEncryption: UInt32 = 0x107c0
+        /// 驾驶伴侣 §1.7：未注册命令的统一拒绝码（ECP_P2C_UNSUPPORT）。
+        static let unsupported: UInt32 = 0x80000010
 
         static let configCapture: UInt16 = 16
         static let getVersion: UInt16 = 48
@@ -101,6 +105,10 @@ final class PxcConnection: @unchecked Sendable {
     private var pendingSwitchFront = false
     private var configured = false
     private var mediaStarted = false
+    /// 熊猫 mini：车机在 0x0010 下发的码率；nil 表示沿用档位默认。
+    private var negotiatedBitrateStorage: Int?
+    /// 熊猫 mini：车机只接受单点触控（supportCodec==4 或 touchMode bit0 为 0）。
+    private var singleTouchOnly = false
     private var pendingFrameRequests = 0
     private var mediaGeneration = 0
     // Serialize the 112 acknowledgement with replies on 10920, without holding condition
@@ -152,6 +160,10 @@ final class PxcConnection: @unchecked Sendable {
                                           phone: phone, profile: usesAdvancedEasyConnProfile ? .nkAdvanced : .legacy, log: log)
         }
         #endif
+        if variant == .pandaMini {
+            // 熊猫 mini 是 800×480 屏；协商前用 800×480 归一化触点，避免按 800×384 计算导致的 Y 轴偏移。
+            negotiated = MediaSize(width: 800, height: 480, fps: 30)
+        }
     }
 
     /// 仪表在媒体配置里要求的实际编码尺寸（已按 16 对齐）。
@@ -170,6 +182,9 @@ final class PxcConnection: @unchecked Sendable {
         return false
         #endif
     }
+
+    /// 车机在 0x0010 里下发的码率（仅熊猫 mini 采纳）；nil 表示沿用档位默认。
+    var negotiatedBitrate: Int? { condition.withLock { negotiatedBitrateStorage } }
 
     /// 由本机 IP 推出来的仪表网关地址：春风仪表热点固定把仪表放在网关（.1）。
     static func gateway(for localIP: String) -> String? {
@@ -191,6 +206,12 @@ final class PxcConnection: @unchecked Sendable {
         let encoder: UInt32
         let extensionFlag: UInt8?
         let yilian: Bool
+        /// 熊猫 mini：驾驶伴侣 §3 中车机下发的码率（0 时官方回落到 3 Mbps）。
+        var bitRate: Int? = nil
+        /// 熊猫 mini：§3 offset 26，0 默认 / 1 横 / 2 竖 / 3 横圆屏 / 4 竖圆屏。
+        var orientation: UInt8 = 0
+        /// 熊猫 mini：`supportCodec == 4` 或 `touchMode` bit0 为 0 时车机只接受单点触控。
+        var singleTouchOnly = false
 
         var replyPayload: Data {
             var payload = Data()
@@ -206,9 +227,16 @@ final class PxcConnection: @unchecked Sendable {
         // The fork accepts older short configurations and unspecified FPS (zero).
         // Encoding is a peer protocol field, not a proven 0/2-only enumeration.
         guard body.count >= 4 else { throw TailingError.protocolFailure("仪表媒体配置缺少完整尺寸") }
-        let width = Int(body.uint16LE(0)), height = Int(body.uint16LE(2))
+        var width = Int(body.uint16LE(0)), height = Int(body.uint16LE(2))
+        let isPanda = variant == .pandaMini
+        // 驾驶伴侣 §3：orientation 由车机下发，2/4 表示竖屏；车机常按横屏上报宽高，
+        // 这里在范围校验与对齐之前交换宽高，避免竖屏画面被拉成横图。
+        let rawOrientation = body.count >= 27 ? body[body.startIndex + 26] : 0
+        if isPanda, rawOrientation == 2 || rawOrientation == 4, width > height {
+            swap(&width, &height)
+        }
         let validBounds: Bool
-        if variant == .cfmoto800MTX {
+        if variant == .cfmoto800MTX || isPanda {
             validBounds = (240...1920).contains(width) && (240...1920).contains(height) && width * height <= 1920 * 1080
         } else {
             validBounds = (240...1920).contains(width) && (240...1080).contains(height)
@@ -218,9 +246,26 @@ final class PxcConnection: @unchecked Sendable {
         }
         let reportedFPS = body.count >= 8 ? body.uint32LE(4) : nil
         let minimumFPS: UInt32 = variant == .ns125la ? 10 : 1
-        let fallbackFPS = variant == .ns125la ? 24 : (width == 800 && height == 386 ? 25 : 30)
+        // 驾驶伴侣 §3：wantFps 为 0 时官方回落 25；非 0 且在 1...60 内按车机值。
+        let fallbackFPS: Int
+        if isPanda {
+            fallbackFPS = 25
+        } else if variant == .ns125la {
+            fallbackFPS = 24
+        } else {
+            fallbackFPS = (width == 800 && height == 386) ? 25 : 30
+        }
         let fps = reportedFPS.flatMap { (minimumFPS...60).contains($0) ? Int($0) : nil } ?? fallbackFPS
         let encoder = body.count >= 12 ? body.uint32LE(8) : 2
+        // 驾驶伴侣 §3：supportCodec(12) / bitRate(20) / touchMode(25) 只在熊猫 mini 档位采纳。
+        let supportCodec = body.count >= 16 ? body.uint32LE(12) : 0
+        let rawBitRate = body.count >= 24 ? body.uint32LE(20) : 0
+        let touchMode = body.count >= 26 ? body[body.startIndex + 25] : 0
+        let negotiatedBitRate: Int? = isPanda
+            ? (rawBitRate == 0 ? 3_000_000 : min(max(Int(rawBitRate), 500_000), 10_000_000))
+            : nil
+        let singleTouchOnly = isPanda
+            && (supportCodec == 4 || (body.count >= 26 && (touchMode & 1) == 0))
         let requestedExtension = body.count >= 30 ? body[body.startIndex + 29] : 0
         let extensionFlag: UInt8?
         switch variant {
@@ -243,7 +288,10 @@ final class PxcConnection: @unchecked Sendable {
         case .voge250RR: replyEncoder = 2
         }
         return CaptureConfiguration(size: size, reportedFPS: reportedFPS, encoder: replyEncoder,
-                                    extensionFlag: extensionFlag, yilian: yilian)
+                                    extensionFlag: extensionFlag, yilian: yilian,
+                                    bitRate: negotiatedBitRate,
+                                    orientation: isPanda ? rawOrientation : 0,
+                                    singleTouchOnly: singleTouchOnly)
     }
 
     static func validatedMediaSize(_ body: Data) throws -> MediaSize {
@@ -479,10 +527,12 @@ final class PxcConnection: @unchecked Sendable {
                 }
             } else {
                 var readingHeader = true
+                // 驾驶伴侣 §5：PXC 数据面在真实网络下 soTimeout 为 9 s（回环 AOA 才是 5 s）。
+                let readTimeout: TimeInterval = (variant == .pandaMini && port == variant.reverseMediaPorts.video) ? 9 : 10
                 while true {
                     let request = try TailingProtocol.readAuxiliary { count in
                         defer { readingHeader = false }
-                        return try socket.readExactly(count, waitForFirstByte: readingHeader)
+                        return try socket.readExactly(count, timeout: readTimeout, waitForFirstByte: readingHeader)
                     }
                     readingHeader = true
                     try media(socket, port: port, request)
@@ -515,6 +565,10 @@ final class PxcConnection: @unchecked Sendable {
 
     private func control(_ socket: TailingSocket, _ request: TailingProtocol.Control) throws {
         switch request.command {
+        case Command.enableEncryption where variant == .pandaMini:
+            // 驾驶伴侣 §1.7：该命令返回 0 时手机侧 socket 会切到 b2 加密封装；本版本未实现。
+            log("\(dashboard) 收到 0x000107c0 加密通道切换请求，当前版本未实现 b2 加密封装")
+            throw TailingError.protocolFailure("车机要求启用 PXC 加密通道（0x107C0），当前版本暂不支持，请导出日志反馈")
         case Command.channelControl:
             try reply(socket, request, payload: Data())
             if variant.usesWakeProbe { log("\(dashboard) 主控制通道握手 0x00010000 → 0x00010001") }
@@ -609,6 +663,11 @@ final class PxcConnection: @unchecked Sendable {
             if (variant == .ns125la || variant == .ns150gx25 || variant == .qj600RS || variant == .yilianTravel || variant == .cfmoto800MTX), Self.needsGenericAck(request.command) {
                 try reply(socket, request, payload: Data())
                 log(String(format: "\(dashboard) → 已回 0x%08x", request.command &+ 1))
+            }
+            // 驾驶伴侣 §1.7：未注册的偶数命令统一回 0x80000010，车机按「等应答」实现时不会挂住。
+            if variant == .pandaMini, Self.needsGenericAck(request.command) {
+                try socket.write(TailingProtocol.control(Command.unsupported, identifier: request.identifier, payload: Data()))
+                log("\(dashboard) → 已回 0x80000010 (UNSUPPORT)")
             }
         }
     }
@@ -789,7 +848,9 @@ final class PxcConnection: @unchecked Sendable {
             let event = body.uint16LE(0)
             let rawX = body.uint16LE(2)
             let rawY = body.uint16LE(4)
-            let slot = body.uint16LE(6)
+            let reportedSlot = body.uint16LE(6)
+            // 熊猫 mini：车机只接受单点触控时强制 slot=0，与官方 supportCodec==4 / touchMode 判据一致。
+            let slot = condition.withLock { singleTouchOnly } ? UInt16(0) : reportedSlot
             let keyValue = body.uint16LE(8)
             let size = condition.withLock { negotiated }
             let point = TouchPoint(
@@ -839,13 +900,16 @@ final class PxcConnection: @unchecked Sendable {
             }
             condition.lock()
             negotiated = MediaSize(width: alignedWidth, height: alignedHeight, fps: fps > 0 ? fps : 30)
+            negotiatedBitrateStorage = capture.bitRate
+            singleTouchOnly = capture.singleTouchOnly
             configured = true
             condition.broadcast()
             condition.unlock()
-            log("\(dashboard) 仪表要求 \(width)×\(height)，原始帧率=\(capture.reportedFPS.map(String.init) ?? "缺省")，帧率参考=\(fps)，回应编码字段=\(encoder) → 回 17（\(alignedWidth)×\(alignedHeight)）")
+            log("\(dashboard) 仪表要求 \(width)×\(height)，原始帧率=\(capture.reportedFPS.map(String.init) ?? "缺省")，帧率参考=\(fps)，回应编码字段=\(encoder) → 回 17（\(alignedWidth)×\(alignedHeight)） orientation=\(capture.orientation) bitRate=\(capture.bitRate ?? 0) singleTouch=\(capture.singleTouchOnly)")
         case Command.getVersion:
             var payload = Data()
-            payload.appendLE(UInt32(3))
+            // 驾驶伴侣 §2：0x0030 应答 int32 5002 + int32 1；其它档位保持 3 + 1。
+            payload.appendLE(UInt32(variant == .pandaMini ? 5002 : 3))
             payload.appendLE(UInt32(1))
             try socket.write(TailingProtocol.auxiliary(Command.getVersion + 1, token: request.token, payload: payload))
         case Command.mediaHeartbeat:
@@ -913,7 +977,7 @@ final class PxcConnection: @unchecked Sendable {
         #endif
         condition.lock()
         defer { condition.unlock() }
-        let deadline = Date().addingTimeInterval(10)
+        let deadline = Date().addingTimeInterval(variant == .pandaMini ? 9 : 10)
         while !closed && failure == nil && pendingFrameRequests == 0 {
             if !condition.wait(until: deadline) {
                 throw TailingError.timeout("等待仪表逐帧拉取画面 · \(streamProgress)")

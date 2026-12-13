@@ -118,7 +118,7 @@ final class CarPlayAudio {
                 #if os(iOS)
                 let session = AVAudioSession.sharedInstance()
                 let needsDuplexCategory = microphone != nil || Self.hasSpeakerOverride
-                var options: AVAudioSession.CategoryOptions = needsDuplexCategory ? [.defaultToSpeaker] : []
+                var options: AVAudioSession.CategoryOptions = needsDuplexCategory ? [.defaultToSpeaker, .allowBluetoothA2DP, .allowAirPlay] : []
                 if BackgroundKeepAlive.holdsAudioSession { options.insert(.mixWithOthers) }
                 let category: AVAudioSession.Category = needsDuplexCategory ? .playAndRecord : .playback
                 if session.category != category || session.mode != .default || session.categoryOptions != options {
@@ -129,7 +129,7 @@ final class CarPlayAudio {
                     // In the same-device session CarAudio is our own virtual CarPlay receiver.
                     // Feeding decoded audio back into that route leaves the physical speaker silent.
                     if session.category != .playAndRecord {
-                        try session.setCategory(.playAndRecord, mode: .default, options: options.union(.defaultToSpeaker))
+                        try session.setCategory(.playAndRecord, mode: .default, options: options.union([.defaultToSpeaker, .allowBluetoothA2DP, .allowAirPlay]))
                     }
                     do {
                         try session.overrideOutputAudioPort(.speaker)

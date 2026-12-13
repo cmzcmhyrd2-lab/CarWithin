@@ -233,8 +233,14 @@ final class CfmotoOutput {
                             encodeHeight = size.height
                             // 极核逻辑：用仪表报的 fps，码率按 2.5 Mbit/s @25 FPS 线性换算。
                             // 例：仪表报 25 → 2.5 Mbit/s，报 30 → 3.0 Mbit/s。
-                            effectiveFps = profile.pxcVariant == .easyConnLegacy ? 30 : ((profile == .fiveInch || isVoge250RR) ? size.fps : profile.fps)
-                            effectiveBitrate = profile.pxcVariant == .easyConnLegacy ? 6_000_000 : (profile == .fiveInch ? CfmotoProfile.bitrate(for: size.fps) : profile.bitrate)
+                            if profile.pxcVariant == .pandaMini {
+                                // 熊猫 mini：采纳车机 0x0010 下发的帧率与码率（0 码率已在解析侧回落 3 Mbps）。
+                                effectiveFps = size.fps
+                                effectiveBitrate = conn.negotiatedBitrate ?? profile.bitrate
+                            } else {
+                                effectiveFps = profile.pxcVariant == .easyConnLegacy ? 30 : ((profile == .fiveInch || isVoge250RR) ? size.fps : profile.fps)
+                                effectiveBitrate = profile.pxcVariant == .easyConnLegacy ? 6_000_000 : (profile == .fiveInch ? CfmotoProfile.bitrate(for: size.fps) : profile.bitrate)
+                            }
                             encoder?.invalidate()
                             encoder = nil
                             lastKeyframe = -.infinity
@@ -664,7 +670,8 @@ final class CfmotoOutput {
                         guard now - lastCodecFailure >= 0.5 else { return nil }
                         let level = [.ns150la, .easyConnLegacy].contains(profile.pxcVariant) ? kVTProfileLevel_H264_Baseline_3_1 : kVTProfileLevel_H264_Baseline_AutoLevel
                         encoder = try H264Encoder(width: encodeWidth, height: encodeHeight,
-                                                  fps: effectiveFps, bitrate: effectiveBitrate, profileLevel: level) { [weak self] result in
+                                                  fps: effectiveFps, bitrate: effectiveBitrate, profileLevel: level,
+                                                  keyframeInterval: profile.pxcVariant == .pandaMini ? 3 : 1) { [weak self] result in
                             guard let self else { return }
                             self.lock.withLock { self.encoded = result }
                         }
