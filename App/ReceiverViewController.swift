@@ -2174,8 +2174,41 @@ final class ReceiverViewController: UIViewController, CLLocationManagerDelegate 
             log(CWL("无法保存传输测试结果：{1}", [String(describing: error.localizedDescription)]))
         }
     }
+    /// 文件 App 手动导入目录：我的 iPhone / CarWithin / IdentityImport/
+    private var identityImportDirectory: URL? {
+        FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first?
+            .appendingPathComponent("IdentityImport", isDirectory: true)
+    }
+    private func prepareIdentityImportDirectory() {
+        guard let directory = identityImportDirectory else { return }
+        try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+    }
+    /// 三个身份文件是否都已放进 IdentityImport 目录。
+    private var hasStagedIdentityFiles: Bool {
+        guard let directory = identityImportDirectory else { return false }
+        return ["certificate.p7b", "leaf.cer", "private.x963"]
+            .allSatisfy { FileManager.default.fileExists(atPath: directory.appendingPathComponent($0).path) }
+    }
+    /// 设置页「导入 MFi 身份（从文件 App）」入口。
+    @objc private func importIdentityFromFiles() {
+        do {
+            identity = try AccessoryIdentityStore.importFromDocuments()
+            startButton.isEnabled = true
+            statusLabel.text = CWL("可以开始连接")
+            log(CWL("MFi 身份验证通过并已保存到本机 Keychain"))
+            saveIdentityImportResult(CWL("success: MFi 身份已验证并保存到 Keychain"))
+            alert(CWL("导入成功"), CWL("导入成功，已保存到本机钥匙串"))
+        } catch {
+            startButton.isEnabled = identity != nil
+            let path = CWL("我的 iPhone / CarWithin / IdentityImport/")
+            log(CWL("手动导入 MFi 身份失败：{1}", [String(describing: error.localizedDescription)]))
+            saveIdentityImportResult("failure: \(error.localizedDescription)")
+            alert(CWL("导入失败"), CWL("失败原因：{1}\n\n请确认 certificate.p7b、leaf.cer、private.x963 三个文件已放到：{2}", [String(describing: error.localizedDescription), path]))
+        }
+    }
     private func loadIdentity() {
-        let importing = ProcessInfo.processInfo.arguments.contains("--import-mfi-identity")
+        prepareIdentityImportDirectory()
+        let importing = ProcessInfo.processInfo.arguments.contains("--import-mfi-identity") || hasStagedIdentityFiles
         do {
             if importing {
                 identity = try AccessoryIdentityStore.importFromDocuments()
@@ -5299,6 +5332,13 @@ extension ReceiverViewController {
                 self.testSameDeviceTransport()
             }
         ])]
+        sections.append(SettingsSection(CWL("MFi 身份"), footer: CWL("把 certificate.p7b、leaf.cer、private.x963 放进「文件 → 我的 iPhone → CarWithin → IdentityImport」后，可在这里手动导入到本机钥匙串。导入成功后这三个文件会被自动清除，身份只留在 Keychain。"), [
+            .action(CWL("导入 MFi 身份（从文件 App）"), icon: ("key.fill", .systemGreen), detail: { [unowned self] in
+                self.hasStagedIdentityFiles ? CWL("文件已就绪") : CWL("等待放入文件")
+            }) { [unowned self] in
+                self.importIdentityFromFiles()
+            }
+        ]))
         if UIDevice.current.userInterfaceIdiom == .pad {
             sections.append(SettingsSection(CWL("iPad 模式"), footer: CWL("接收其他 iPhone 的 CarPlay，或把这台设备的 CarPlay 投送到另一台 iPad。"), [.view(modeControl)]))
             if modeControl.selectedSegmentIndex == 0 {
